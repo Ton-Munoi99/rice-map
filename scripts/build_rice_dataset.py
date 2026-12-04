@@ -10,7 +10,6 @@ Sources used in this build:
 
 Outputs:
 - rice-data.csv
-- rice-data.js
 
 The resulting dataset intentionally mixes different availability windows:
 - production / yield / harvested area: direct province-level OAE data for 2565-2567
@@ -20,7 +19,6 @@ The resulting dataset intentionally mixes different availability windows:
 from __future__ import annotations
 
 import csv
-import json
 import re
 import subprocess
 import sys
@@ -36,7 +34,6 @@ from riceutils import write_rice_data
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "rice-data.csv"
-JS_PATH = ROOT / "rice-data.js"
 OAE_STATS_PATH = ROOT / "oae_stats_latest.pdf"
 
 OAE_STATS_URL = (
@@ -103,19 +100,8 @@ def load_province_meta() -> dict[str, dict[str, str]]:
                         "region": row["region"].strip(),
                     },
                 )
-    elif JS_PATH.exists():
-        raw = JS_PATH.read_text(encoding="utf-8")
-        match = re.search(r"window\.RICE_DATA_ROWS\s*=\s*(\[[\s\S]*\]);?\s*$", raw)
-        if not match:
-            raise RuntimeError(f"Province metadata could not be parsed from {JS_PATH}")
-        for row in json.loads(match.group(1)):
-            en = str(row.get("province_en", "")).strip()
-            province_th = str(row.get("province_th", "")).strip()
-            region = str(row.get("region", "")).strip()
-            if en and province_th and region:
-                province_meta.setdefault(en, {"province_th": province_th, "region": region})
     else:
-        raise FileNotFoundError(f"Missing province metadata source: {CSV_PATH} or {JS_PATH}")
+        raise FileNotFoundError(f"Missing province metadata source: {CSV_PATH}")
     if not province_meta:
         raise RuntimeError("Province metadata could not be loaded from current rice dataset")
     return province_meta
@@ -391,7 +377,7 @@ def build_rows() -> list[dict[str, object]]:
     return rows
 
 
-# แถวพวกนี้มาจากขั้นถัดไปของ pipeline (update_rice_data / estimate_2568_2569) สคริปต์นี้
+# แถวพวกนี้มาจากขั้นถัดไปของ pipeline (update_rice_data / estimate_2569) สคริปต์นี้
 # สร้างซ้ำไม่ได้ — มันสร้างไฟล์ใหม่จากศูนย์ แล้วปี 2568 กับค่าประมาณ 2569 ว่างเปล่า
 # ถ้ารันเดี่ยวๆ แล้ว commit ข้อมูลที่ขึ้นเว็บจะหายไปเงียบๆ (วัดวันที่ 6 ต.ค. 69: 560 แถว)
 NOT_REPRODUCED_HERE = {"oae_stats_2568_table_1_4", "estimated_trend"}
@@ -413,15 +399,13 @@ def main(argv: list[str]) -> None:
             "ถ้าตั้งใจจะรันครบทั้งสายจริง ให้เติม --full-chain แล้วรันต่อทันที:\n"
             "  python scripts/build_rice_dataset.py --full-chain\n"
             "  python scripts/update_rice_data.py\n"
-            "  node   scripts/estimate_2568_2569.js\n"
-            "  python scripts/clear_estimated_trend_prices.py"
+            "  python scripts/estimate_2569.py"
         )
     rows = build_rows()
     write_rice_data(rows)
-    print(f"Wrote {len(rows)} rows to {CSV_PATH.name} and {JS_PATH.name}")
+    print(f"Wrote {len(rows)} rows to {CSV_PATH.name}")
     if lost:
-        print(f"⚠️  ข้อมูล {lost} แถวหายไปแล้ว — รัน update_rice_data.py → estimate_2568_2569.js → "
-              "clear_estimated_trend_prices.py ต่อให้ครบก่อน commit")
+        print(f"⚠️  ข้อมูล {lost} แถวหายไปแล้ว — รัน update_rice_data.py → estimate_2569.py ต่อให้ครบก่อน commit")
 
 
 def _selftest() -> None:

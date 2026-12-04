@@ -2245,7 +2245,6 @@
 
     <script src="./rice-season.js"></script>
     <script src="./thailand-data.js"></script>
-    <script src="./rice-data.js"></script>
     <script src="./naprang-data.js"></script>
     <script>
       "use strict";
@@ -3514,7 +3513,8 @@
         DATA = {};
         for (const en of allEN) {
           DATA[en] = {};
-          for (const rice of RICE_TYPES) {
+          // naprang = ข้าวนาปรัง (second crop) — branch แยก ไม่อยู่ใน RICE_TYPES (ขาวล้วน ไม่มีมะลิ)
+          for (const rice of [...RICE_TYPES, "naprang"]) {
             DATA[en][rice] = {};
             ALL_YEARS.forEach((year) => {
               DATA[en][rice][year] = {
@@ -3537,40 +3537,7 @@
               };
             });
           }
-          // ข้าวนาปรัง (second crop) — branch แยก ไม่อยู่ใน RICE_TYPES (ขาวล้วน ไม่มีมะลิ)
-          DATA[en].naprang = {};
-          ALL_YEARS.forEach((year) => {
-            DATA[en].naprang[year] = {
-              production: 0,
-              yield: 0,
-              area: 0,
-              area_planted: 0,
-              yield_planted: 0,
-              source: "",
-              source_title: "",
-              source_url: "",
-              source_note: "",
-              source_date: "",
-            };
-          });
         }
-      }
-
-      function buildFallbackData() {
-        if (Array.isArray(window.RICE_DATA_ROWS) && window.RICE_DATA_ROWS.length) {
-          ingestRows(window.RICE_DATA_ROWS, {
-            mode: "embedded",
-            label: "Embedded Mixed Official Dataset",
-            detail: `โหลดจาก rice-data.js จำนวน ${fmtNumber(window.RICE_DATA_ROWS.length)} แถว`,
-          });
-          return;
-        }
-        seedDataStructure();
-        DATA_META = {
-          mode: "empty",
-          label: "Dataset unavailable",
-          detail: "โหลดทั้ง rice-data.csv และ rice-data.js ไม่สำเร็จ จึงยังไม่มีข้อมูลให้แสดง",
-        };
       }
 
       function applyRecord(record) {
@@ -3580,12 +3547,6 @@
         const year = (record.year || "").trim();
         if (!DATA[en] || !DATA[en][rice] || !DATA[en][rice][year]) return false;
         const target = DATA[en][rice][year];
-        const normalizedRecord = {
-          ...record,
-          yield: record.yield,
-          area_planted: record.area_planted,
-          yield_planted: record.yield_planted,
-        };
         [
           "production",
           "yield",
@@ -3598,8 +3559,8 @@
           "price_low_alt",
           "price_high_alt",
         ].forEach((layer) => {
-          const num = Number(normalizedRecord[layer]);
-          if (String(normalizedRecord[layer] ?? "").trim() !== "" && Number.isFinite(num)) target[layer] = num;
+          const num = Number(record[layer]);
+          if (String(record[layer] ?? "").trim() !== "" && Number.isFinite(num)) target[layer] = num;
         });
         target.price_basis = (record.price_basis || "").trim();
         target.source = (record.source || record.data_source || "csv_local").trim() || "csv_local";
@@ -3616,7 +3577,7 @@
         rows.forEach((record) => {
           if (applyRecord(record)) applied += 1;
         });
-        // ข้าวนาปรัง — โหลดเข้า branch naprang เสมอ ไม่ว่าจะมาจาก CSV หรือ embedded
+        // ข้าวนาปรัง — โหลดเข้า branch naprang เสมอ
         if (Array.isArray(window.NAPRANG_DATA_ROWS)) {
           window.NAPRANG_DATA_ROWS.forEach((record) => applyRecord(record));
         }
@@ -3647,8 +3608,13 @@
             detail: `โหลดจาก rice-data.csv จำนวน ${fmtNumber(records.length)} แถว`,
           });
         } catch (error) {
-          buildFallbackData();
-          console.warn("rice-data.csv load failed; using embedded mixed dataset", error);
+          seedDataStructure();
+          DATA_META = {
+            mode: "empty",
+            label: "Dataset unavailable",
+            detail: "โหลด rice-data.csv ไม่สำเร็จ จึงยังไม่มีข้อมูลให้แสดง",
+          };
+          console.warn("rice-data.csv load failed", error);
         }
       }
 
@@ -7823,13 +7789,7 @@ ${warningsHtml}
 
       /* ── Live Prices Loader ── */
       let LIVE_PRICES = null;
-      // Hardcoded FOB fallback (matches data/trea-fob.json) — used when file:// CORS blocks fetch
-      let FOB_PRICES = {
-        date: "25 Mar 2026",
-        unit: "USD/MT",
-        prices: { jasmine_fob: 1202, white_fob: 423 },
-        source: "Thai Rice Exporters Association (TREA)",
-      };
+      let FOB_PRICES = null;
 
       async function fetchLivePrices() {
         try {
@@ -7840,13 +7800,13 @@ ${warningsHtml}
         }
         try {
           const res2 = await fetch("data/trea-fob.json", { cache: "no-cache" });
-          if (res2.ok) FOB_PRICES = await res2.json(); // override fallback with latest data
+          if (res2.ok) FOB_PRICES = await res2.json();
         } catch (e) {
-          console.info("trea-fob.json using cached fallback");
+          console.info("trea-fob.json not found");
         }
 
         const overlayChanged = applyLivePriceOverlay();
-        renderLivePriceWidget(); // always render — FOB_PRICES is never null
+        renderLivePriceWidget();
         if (overlayChanged && typeof rerender === "function") rerender();
       }
 

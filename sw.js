@@ -3,7 +3,7 @@
 // cache ใช้เฉพาะตอนเน็ตล่ม · เก็บโดยตัด query ทิ้ง กันไฟล์เดียวกันซ้ำหลายชุด
 // ponytail: ไม่จำกัดขนาด cache — ไฟล์ same-origin มีจำนวนคงที่ (~5 MB) ถ้าเพิ่มไฟล์ใหญ่แบบสุ่มชื่อค่อยใส่ LRU
 const CACHE = "rice-map-v1";
-const SHELL = ["./", "index.html", "farmer.html", "rice-data.js", "rice-season.js", "naprang-data.js", "thailand-data.js"];
+const SHELL = ["./", "index.html", "farmer.html", "rice-data.csv", "rice-season.js", "naprang-data.js", "thailand-data.js"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

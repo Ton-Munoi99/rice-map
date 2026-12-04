@@ -4,7 +4,7 @@ Extract OAE Table 1.4 (นาปี 2566-2568) and Table 1.7 (นาปรัง
 official PDF: สถิติการเกษตรของประเทศไทย ปี 2568.pdf → data/oae_extracted.json
 
 This is the *refresh* step. The extracted JSON is committed, and
-`update_rice_data.py` applies its napi figures onto rice-data.{csv,js}. Re-run
+`update_rice_data.py` applies its napi figures onto rice-data.csv. Re-run
 this only when a new OAE edition is published (drop the new PDF at repo root, or
 pass its path as argv[1]).
 

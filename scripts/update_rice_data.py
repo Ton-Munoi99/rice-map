@@ -8,10 +8,8 @@ for white + jasmine with the official numbers, tagging source =
 `oae_stats_2568_table_1_4`. Prices and the 2565/2569 rows are left untouched.
 
 This replaces the earlier one-off manual data commit: the 2568 official numbers
-now live in a committed artifact + this script, so rice-data.{csv,js} is
-reproducible. Reads rice-data.csv (the authoritative primary the app loads first;
-estimated_trend prices are already cleared there — see clear_estimated_trend_prices.py)
-and writes BOTH rice-data.csv and rice-data.js so they stay in sync.
+now live in a committed artifact + this script, so rice-data.csv is reproducible.
+Run estimate_2569.py afterwards.
 
 Run from repo root:  python scripts/update_rice_data.py
 """
@@ -55,12 +53,12 @@ def source_note_for(pdf_year, rice_type):
     return base
 
 INT_FIELDS = ("production", "yield", "area", "area_planted", "yield_planted", "price")
-# int when present, "" when absent (matches rice-data.js typing)
+# int when present, "" when absent
 INT_OR_BLANK = ("price_low", "price_high", "price_low_alt", "price_high_alt")
 
 
 def load_rows():
-    """Read the authoritative CSV, coercing cell strings back to rice-data.js typing."""
+    """Read rice-data.csv, coercing numeric cells to int."""
     rows = []
     with RICE_CSV.open(encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh):
@@ -118,7 +116,7 @@ def main():
 
     write_rice_data(rows)
 
-    print(f"Updated {updated} napi rows (source={SOURCE}) → rice-data.js + rice-data.csv")
+    print(f"Updated {updated} napi rows (source={SOURCE}) → rice-data.csv")
     if unmatched:
         print(f"⚠️  {len(unmatched)} OAE rows had no matching app row: {unmatched[:8]}")
 

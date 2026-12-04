@@ -205,11 +205,6 @@ RICE_CSV_FIELDS = [
 
 
 def write_rice_data(rows):
-    """เขียน rice-data.csv และ rice-data.js จากแถวชุดเดียวกัน — แอปโหลด csv ก่อน
-    js เป็น fallback สองไฟล์จึงต้องตรงกันเสมอ (เดิมโค้ดนี้ก๊อปอยู่ 3 สคริปต์)"""
-    with open(os.path.join(_ROOT, "rice-data.js"), "w", encoding="utf-8") as fh:
-        fh.write("window.RICE_DATA_ROWS="
-                 + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";")
     with open(os.path.join(_ROOT, "rice-data.csv"), "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=RICE_CSV_FIELDS, lineterminator="\n")
         w.writeheader()

@@ -48,7 +48,7 @@ https://ton-munoi99.github.io/rice-map/
 
 **โค้ด** (`index.html`, `farmer.html`, `scripts/`, `.github/`) — [MIT](LICENSE)
 
-**ข้อมูล** (`data/`, `rice-data.*`, `thailand-data.js`, `naprang-data.js`) — **ไม่ใช่ MIT**
+**ข้อมูล** (`data/`, `rice-data.csv`, `thailand-data.js`, `naprang-data.js`) — **ไม่ใช่ MIT**
 แต่ละชุดเป็นของหน่วยงานต้นทางและมีสัญญาอนุญาตของตัวเอง ดูรายแหล่งได้ที่
 **[DATA_SOURCES.md](DATA_SOURCES.md#สัญญาอนุญาตรายแหล่ง)**
 

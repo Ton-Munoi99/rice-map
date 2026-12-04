@@ -812,13 +812,10 @@ dependencies, GEE secrets, scripts, generated files, and commit behavior. A reus
 workflow would centralize failure risk and still need most values as parameters.
 Keep them separate unless CI maintenance becomes a measured problem.
 
-### Rice CSV and JS: keep both
+### Rice data: CSV only (reverses "keep both", 4 Dec 2026)
 
-`rice-data.csv` is the runtime primary source and supports CSV export (the import button was
-removed 20 Apr 2026; its dead handler `csvUp` was deleted 21 Oct 2026).
-`rice-data.js` is the static fallback and is consumed by trend and EVI validation
-scripts. Both are generated together. The duplication is deliberate resilience, not
-an unresolved source-of-truth problem.
+`rice-data.js` was a 565 KB fallback every visitor downloaded. The service worker now precaches
+`rice-data.csv`, which covers a failed load on repeat visits, so the JS copy was removed.
 
 ### Station snapshots: keep full datasets
 

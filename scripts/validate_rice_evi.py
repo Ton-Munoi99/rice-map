@@ -3,7 +3,7 @@
 """
 scripts/validate_rice_evi.py
 ตรวจสอบความแม่นของ data/rice-evi.json เทียบกับพื้นที่ปลูกข้าวจริงจาก OAE
-(rice-data.js นาปี + naprang-data.js นาปรัง) รายจังหวัด — จับ overcount/drift
+(rice-data.csv นาปี + naprang-data.js นาปรัง) รายจังหวัด — จับ overcount/drift
 อัตโนมัติ เช่น จังหวัดที่ EVI นับพื้นที่นาเกินจริงหลายเท่า (มักปนยาง/ปาล์ม)
 
 Run:  python scripts/validate_rice_evi.py            (รายงาน + เขียน validation json)
@@ -12,6 +12,8 @@ Run:  python scripts/validate_rice_evi.py            (รายงาน + เ�
 เกณฑ์ ratio = rice_rai (EVI, GLAD-preferred) / พื้นที่ข้าว OAE (นาปี+นาปรัง, max ทุกปี)
 """
 import sys, os, re, json
+
+from update_rice_data import load_rows
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
@@ -74,7 +76,7 @@ def classify(ratio, oae_total):
 
 def main():
     evi = json.load(open(os.path.join(REPO, "data", "rice-evi.json"), encoding="utf-8"))
-    napi_rows = load_js_rows(os.path.join(REPO, "rice-data.js"), "window.RICE_DATA_ROWS")
+    napi_rows = load_rows()
     naprang_rows = load_js_rows(os.path.join(REPO, "naprang-data.js"), "window.NAPRANG_DATA_ROWS")
     oae = oae_rice_area(napi_rows, naprang_rows)
 
@@ -130,7 +132,7 @@ def main():
     out = {
         "_meta": {
             "evi_month": month,
-            "compared_to": "OAE rice area (rice-data.js napi + naprang-data.js, max year)",
+            "compared_to": "OAE rice area (rice-data.csv napi + naprang-data.js, max year)",
             "thresholds": {"watch": WATCH, "warn": WARN, "bad": BAD, "min_oae_rai": MIN_OAE_RAI},
             "counts": counts,
         },

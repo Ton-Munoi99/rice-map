@@ -17,13 +17,12 @@ No build step, no npm, no bundler. The app is a single HTML file with two compan
 All scripts live in `scripts/`. Run them from the repo root.
 
 ```bash
-# Rebuild the rice production dataset (rice-data.csv/js) — run the stages in order:
-python scripts/build_rice_dataset.py --full-chain  # base 2565-2567 (OAE Table 1.4) + prices → csv+js
+# Rebuild the rice production dataset (rice-data.csv) — run the stages in order:
+python scripts/build_rice_dataset.py --full-chain  # base 2565-2567 (OAE Table 1.4) + prices → csv
                                                # refuses without --full-chain: it rebuilds from zero and
                                                # drops the 2568 + estimate rows the next stages refill
-python scripts/update_rice_data.py             # apply official 2568 (data/oae_extracted.json) → csv+js
-node   scripts/estimate_2568_2569.js           # fill remaining empty 2569 with trend estimates (js)
-python scripts/clear_estimated_trend_prices.py # strip estimated prices + final csv/js sync
+python scripts/update_rice_data.py             # apply official 2568 (data/oae_extracted.json) → csv
+python scripts/estimate_2569.py                # fill 2569 with trend estimates, without prices
 
 # Rebuild rice mills JSON from DIT Excel export
 # Requires: thai_rice_mills_dit_YYYY-MM-DD.xlsx in repo root
@@ -40,6 +39,7 @@ python scripts/fetch_storm_alerts.py --selftest
 python scripts/fetch_trea_fob.py --selftest
 python scripts/fetch_firms_hotspots.py --selftest
 python scripts/build_landuse_grid.py --selftest
+python scripts/estimate_2569.py --selftest          # not in CI (manual pipeline)
 
 # Fetch live data manually (normally run by GitHub Actions)
 python scripts/fetch_dam_water.py
@@ -62,10 +62,7 @@ python scripts/fetch_fertilizer_prices.py
 >   To refresh from a newer OAE edition, run `scripts/extract_oae.py` first — it needs
 >   `สถิติการเกษตรของประเทศไทย ปี 2568.pdf` at repo root (or pass the path as argv[1]);
 >   its page ranges are calibrated to the Thai-language edition.
-> - `rice-data.csv` is authoritative (the app loads it first; `rice-data.js` is the
->   fallback). `clear_estimated_trend_prices.py` is the final sync stage: it clears
->   estimated prices and rewrites BOTH csv and js from one row set, so after a full
->   pipeline run the two files are always identical in content.
+> - `rice-data.csv` is the only copy; `index.html`, `farmer.html` and `validate_rice_evi.py` all read it.
 
 ## Architecture
 
@@ -127,7 +124,7 @@ Mutate `S` then call `rerender()`. Never read DOM state — always read from `S`
 
 | File | Contents |
 |------|---------|
-| `rice-data.js` | Sets `window.RICE_DATA_ROWS` — ~4,000 rows, นาปี only (OAE Table 1.4), white + jasmine |
+| `rice-data.csv` | 770 rows, นาปี only (OAE Table 1.4), white + jasmine |
 | `naprang-data.js` | Sets `window.NAPRANG_DATA_ROWS` — second-crop (นาปรัง) production + harvested area by province, 2565–2568 (OAE naprang PDFs) |
 | `thailand-data.js` | Sets `window.THAILAND_GEO` — province polygons (GeoJSON) for all 77 provinces |
 
@@ -174,7 +171,7 @@ the remote sha to local HEAD** instead of grepping push output.
 
 ## Important Constraints
 
-- **`rice-data.js` = นาปีเท่านั้น** — main-season (นาปี) from OAE Table 1.4. Second-crop (นาปรัง) data lives separately in `naprang-data.js` and drives the `naprang` / `naprangArea` layers.
+- **`rice-data.csv` = นาปีเท่านั้น** — main-season (นาปี) from OAE Table 1.4. Second-crop (นาปรัง) data lives separately in `naprang-data.js` and drives the `naprang` / `naprangArea` layers.
 - **ข้าวขาว = OAE "ข้าวเจ้าอื่นๆ"** — excludes glutinous rice (ข้าวเหนียว) and Pathum Thani 1
 - **Year keys are Thai Buddhist Era strings** — `"2567"` not `2567` (number)
 - **Province keys are English names** — matching `NM` lookup map and `thailand-data.js`

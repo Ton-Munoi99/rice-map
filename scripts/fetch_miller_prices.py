@@ -49,7 +49,7 @@ HEADERS = {
     "Referer": "http://www.thairicemillers.org/",
 }
 
-# Map ชื่อจังหวัดภาษาไทย → ชื่อภาษาอังกฤษที่ใช้ใน rice-data.js — ย้ายไป riceutils.py แล้ว
+# Map ชื่อจังหวัดภาษาไทย → ชื่อภาษาอังกฤษที่ใช้ใน rice-data.csv — ย้ายไป riceutils.py แล้ว
 PROVINCE_MAP = PROVINCE_TH_EN
 
 # ชื่อย่อที่ PDF ใช้ → ชื่อเต็ม
