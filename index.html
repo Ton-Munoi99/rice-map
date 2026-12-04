@@ -7310,8 +7310,8 @@ ${warningsHtml}
         if (reg && (reg === "all" || REG_KEYS.includes(reg))) S.reg = reg;
         // รับชื่อไทยด้วย (#sel=สุรินทร์) — คนพิมพ์ลิงก์เองมักใช้ชื่อไทย
         const selRaw = p.get("sel");
-        const sel = allEN.includes(selRaw) ? selRaw : allEN.find((en) => NM[en] === selRaw);
-        if (sel && allEN.includes(sel) && getVisibleProvinces().includes(sel)) S.sel = sel;
+        const sel = allEN.find((en) => en === selRaw || NM[en] === selRaw);
+        if (sel && getVisibleProvinces().includes(sel)) S.sel = sel;
         hashApplied = true;
       }
 

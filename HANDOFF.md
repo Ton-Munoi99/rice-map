@@ -4,6 +4,12 @@ Last updated: 2026-10-22 by Claude Code
 
 ## Log
 
+- 2026-12-04 (Claude): Trimmed three things from the 27 Nov work. `local-oae-refresh.sh` pushes once, with no
+  retry loop: a rejected push is simply redone by the next daily run. `sw.js` no longer deletes old caches
+  (one cache name, overwritten network-first), so `rice-map-v1` never needs a bump. `applyHash` matches the
+  province name in one pass. Also: GSMaP resumed (data to 1 Dec), and the OAE task pushed with the new
+  script on 1 and 3 Dec.
+
 - 2026-11-27 (Claude): Bug check plus small features. All of it is pushed (`c051b37`..`58b35ce`).
   (1) `local-oae-refresh.sh` no longer uses `push-verified.sh`. That script resolves `data/*.json`
   conflicts as "ours", and `prices-live.json` also carries the miller cron's prices, so a conflict would

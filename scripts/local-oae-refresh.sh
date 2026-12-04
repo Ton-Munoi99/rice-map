@@ -10,7 +10,7 @@
 #
 # ไม่ใช้ push-verified.sh: ไฟล์นี้มีราคาโรงสี (cron บน GitHub) อยู่ด้วย ถ้าชนกัน
 # push-verified จะเอาฝั่งเรา = เขียนทับราคาโรงสีใหม่ด้วยของเก่า
-# จึง push ธรรมดา (ปฏิเสธเองถ้า main ขยับ) แล้วเริ่มใหม่บนฐานล่าสุด ดึงราคาซ้ำ
+# จึง push ธรรมดา — ถ้า main ขยับจะถูกปฏิเสธ แล้วงานวันถัดไปดึงใหม่บนฐานล่าสุดเอง
 {
 set -euo pipefail
 export PYTHONIOENCODING=utf-8
@@ -19,16 +19,12 @@ exec >>"$DIR.log" 2>&1
 echo "=== $(date '+%F %T')"
 [ -d "$DIR/.git" ] || git clone -q https://github.com/Ton-Munoi99/rice-map.git "$DIR"
 cd "$DIR"
-for try in 1 2 3 4 5; do
-  git fetch -q origin main && git checkout -q -B main origin/main
-  python scripts/fetch_oae_prices.py
-  git diff --quiet -- data/prices-live.json && { echo "ไม่มีอะไรเปลี่ยน"; exit 0; }
-  git add data/prices-live.json
-  git commit -q -m "🤖 Auto-update: OAE national prices (local, Thai IP)"
-  if git push -q origin HEAD:main; then
-    echo "✅ push แล้ว: $(git rev-parse --short HEAD)"; exit 0
-  fi
-  echo "   รอบ $try: main ขยับ — เริ่มใหม่บนฐานล่าสุด"; sleep 20
-done
-echo "❌ push ไม่ผ่าน 5 รอบ"; exit 1
+git fetch -q origin main && git checkout -q -B main origin/main
+python scripts/fetch_oae_prices.py
+git diff --quiet -- data/prices-live.json && { echo "ไม่มีอะไรเปลี่ยน"; exit 0; }
+git add data/prices-live.json
+git commit -q -m "🤖 Auto-update: OAE national prices (local, Thai IP)"
+git push -q origin HEAD:main
+echo "✅ push แล้ว: $(git rev-parse --short HEAD)"
+exit
 }
