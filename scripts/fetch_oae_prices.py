@@ -17,33 +17,20 @@ Run: python scripts/fetch_oae_prices.py
 """
 import json
 import os
-import re
 import sys
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 
 import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
 
 API = "https://agriapi.nabc.go.th/api/weekly-prices/product"
 # API อยู่หลัง Cloudflare ซึ่งตอบ 403 ให้ IP ดาต้าเซ็นเตอร์ — ยิงจากไทยผ่านทุก UA
-# แต่ runner ของ GitHub Actions โดนทุกครั้ง (ลองส่ง header แบบเบราว์เซอร์แล้วไม่ช่วย
-# เพราะบล็อกที่ชื่อเสียง IP ไม่ใช่ UA) จึงมีทางสำรองผ่าน Firecrawl ซึ่งใช้เบราว์เซอร์จริง
-# และรีโปนี้ตั้ง FIRECRAWL_API_KEY ไว้อยู่แล้วสำหรับราคาปุ๋ย
+# แต่ runner ของ GitHub Actions และ Firecrawl โดนบล็อก จึงดึงจริงจากเครื่องเจ้าของ (local-oae-refresh.sh)
 HEADERS = {"User-Agent": "RiceMap/1.0 (+https://github.com/Ton-Munoi99/rice-map)"}
-FIRECRAWL_KEY = os.environ.get("FIRECRAWL_API_KEY", "")
 # ยอมให้ข้อมูลล่าช้าได้เท่านี้ — เกินนี้ถือว่าต้นทางหยุดอัปเดต ให้ workflow แดง
 MAX_LAG_MONTHS = 3
 CATALOG_URL = "https://catalog.oae.go.th/dataset/weekly-prices-paddy"
 TIMEOUT = 30
-
-# Firecrawl ตอบ 500 เป็นครั้งคราว (20 ก.ย. 2569 ทำ workflow แดงทั้งที่ต้นทางปกติ)
-# ลองใหม่ให้เองแทนที่จะปล่อยให้ทั้งวันไม่มีราคาใหม่
-_FIRECRAWL = requests.Session()
-_FIRECRAWL.mount("https://", HTTPAdapter(max_retries=Retry(
-    total=3, backoff_factor=5, status_forcelist=[429, 500, 502, 503, 504],
-    allowed_methods=["POST"])))
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT_FILE = os.path.join(_ROOT, "data", "prices-live.json")
@@ -73,41 +60,12 @@ def _url(product_name):
     return f"{API}?{q}"
 
 
-def _via_firecrawl(url):
-    """ทางสำรองเมื่อ Cloudflare บล็อก — Firecrawl ใช้เบราว์เซอร์จริงจึงผ่าน
-    ตอบกลับเป็น markdown ที่ห่อ JSON ไว้ในโค้ดบล็อก จึงต้องแกะออกมาก่อน"""
-    if not FIRECRAWL_KEY:
-        raise RuntimeError("โดนบล็อก และไม่มี FIRECRAWL_API_KEY ให้ใช้ทางสำรอง")
-    r = _FIRECRAWL.post(
-        "https://api.firecrawl.dev/v1/scrape",
-        json={"url": url, "formats": ["markdown"], "onlyMainContent": False},
-        headers={"Authorization": f"Bearer {FIRECRAWL_KEY}"},
-        timeout=TIMEOUT,
-    )
-    r.raise_for_status()
-    data = r.json()
-    if not data.get("success"):
-        raise RuntimeError(f"firecrawl ไม่สำเร็จ: {str(data)[:200]}")
-    md = data["data"]["markdown"]
-    m = re.search(r"\{.*\}", md, re.S)
-    if not m:
-        raise RuntimeError(f"firecrawl ไม่ได้ JSON กลับมา: {md[:200]}")
-    return json.loads(m.group(0))
-
-
 def fetch_latest(product_name):
     """แถวล่าสุด + ย้อนหลัง HISTORY_WEEKS สัปดาห์ (API เรียงใหม่ไปเก่า)"""
     url = _url(product_name)
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
-        r.raise_for_status()
-        body = r.json()
-        via = "direct"
-    except requests.HTTPError as e:
-        if e.response is None or e.response.status_code != 403:
-            raise
-        body = _via_firecrawl(url)
-        via = "firecrawl"
+    r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
+    r.raise_for_status()
+    body = r.json()
 
     if not body.get("success"):
         raise RuntimeError(f"API ตอบ success=false: {str(body)[:200]}")
@@ -129,7 +87,7 @@ def fetch_latest(product_name):
         "month": int(newest["month"]),
         "week": newest["week"],
         "value_thb_per_ton": round(float(newest["value"])),
-    }, to_history(rows), via
+    }, to_history(rows)
 
 
 def main():
@@ -144,7 +102,7 @@ def main():
 
     for key, cfg in PRODUCTS.items():
         try:
-            latest, history, via = fetch_latest(cfg["product_name"])
+            latest, history = fetch_latest(cfg["product_name"])
             oae[key] = {
                 "label_th": cfg["label_th"],
                 "label_en": cfg["label_en"],
@@ -152,7 +110,7 @@ def main():
                 # [ปี พ.ศ., เดือน, สัปดาห์, บาท/ตัน] เก่า→ใหม่
                 "history": history,
             }
-            print(f"  {key:8} [{via}] ล่าสุด {latest['year']}-{latest['month']:02d} "
+            print(f"  {key:8} ล่าสุด {latest['year']}-{latest['month']:02d} "
                   f"สัปดาห์ {latest['week']} = {latest['value_thb_per_ton']:,} บาท/ตัน")
         except Exception as e:
             failed.append(f"{key}: {type(e).__name__}: {e}")

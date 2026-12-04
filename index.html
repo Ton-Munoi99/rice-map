@@ -25,9 +25,6 @@
       }
 
       :root {
-        --bg: #071015;
-        --bg2: #0d171d;
-        --bg3: #111f27;
         --card: #15232c;
         --card-soft: rgba(21, 35, 44, 0.72);
         --line: rgba(255, 255, 255, 0.08);
@@ -35,16 +32,11 @@
         --text: #f1e7d6;
         --text-soft: #c6b9a2;
         --muted: #8b96a0;
-        --muted-2: #61717d;
         --ocean-1: #08161f;
         --ocean-2: #0d2330;
         --ocean-3: #173848;
-        --white-lo: #244b36;
-        --white-mid: #9a8349;
         --white-hi: #f5c065;
         --white-acc: #ff8f4d;
-        --jasmine-lo: #2a274d;
-        --jasmine-mid: #8c5db2;
         --jasmine-hi: #ecbad9;
         --jasmine-acc: #d9a0ff;
         --pos: #58d489;
@@ -1889,8 +1881,8 @@
             <div class="map-tools">
               <div class="map-tool-row">
                 <div class="zoom-pill" id="zoomValue">100%</div>
-                <button class="map-btn square" type="button" onclick="zoomIn()">+</button>
-                <button class="map-btn square" type="button" onclick="zoomOut()">−</button>
+                <button class="map-btn square" type="button" onclick="zoomBy(1.22)">+</button>
+                <button class="map-btn square" type="button" onclick="zoomBy(1 / 1.22)">−</button>
               </div>
               <button class="map-btn wide" type="button" onclick="resetCamera()">รีเซ็ตมุมมอง / Reset View</button>
               <div class="map-info-chip" id="dataStatus" style="display: none"></div>
@@ -4681,13 +4673,6 @@
         VIEW.camera.y = cy - (cy - VIEW.camera.y) * ratio;
         VIEW.camera.k = next;
         applyCameraTransform();
-      }
-
-      function zoomIn() {
-        zoomBy(1.22);
-      }
-      function zoomOut() {
-        zoomBy(1 / 1.22);
       }
 
       function resetCamera() {

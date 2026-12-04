@@ -257,24 +257,21 @@ def build_provinces():
 
 
 # ── Province geometry from thailand-data.js ──────────────────────────────────
-def _load_geo(js_path=None):
+def _load_geo():
     """อ่าน thailand-data.js → GeoJSON dict (features รายจังหวัด, พิกัด lon/lat)"""
-    if js_path is None:
-        js_path = os.path.join(_ROOT, "thailand-data.js")
-    with open(js_path, encoding="utf-8") as f:
+    with open(os.path.join(_ROOT, "thailand-data.js"), encoding="utf-8") as f:
         js = f.read()
     js = re.sub(r"^window\.THAILAND_GEO\s*=\s*", "", js.strip().rstrip(";"))
     return json.loads(js)
 
 
 # ── Province centroids from thailand-data.js ─────────────────────────────────
-def load_centroids(js_path=None, method="bbox"):
+def load_centroids():
     """อ่าน thailand-data.js → { name: {lat, lon} } ต่อจังหวัด
 
-    method='bbox'   — จุดกึ่งกลาง bounding box (min+max)/2 — มาตรฐาน, ไม่เบี้ยวชายฝั่ง
-    method='vertex' — ค่าเฉลี่ย vertex sum/len — ของเดิม (เผื่อ rollback)
+    ใช้จุดกึ่งกลาง bounding box (min+max)/2 — ไม่เบี้ยวตามจำนวน vertex แถบชายฝั่ง
     """
-    geo = _load_geo(js_path)
+    geo = _load_geo()
 
     centroids = {}
     for feat in geo["features"]:
@@ -292,12 +289,8 @@ def load_centroids(js_path=None, method="bbox"):
             continue
         lons = [p[0] for p in all_pts]
         lats = [p[1] for p in all_pts]
-        if method == "vertex":
-            lat = sum(lats) / len(lats)
-            lon = sum(lons) / len(lons)
-        else:  # bbox center (default)
-            lat = (min(lats) + max(lats)) / 2
-            lon = (min(lons) + max(lons)) / 2
+        lat = (min(lats) + max(lats)) / 2
+        lon = (min(lons) + max(lons)) / 2
         centroids[name] = {"lat": round(lat, 4), "lon": round(lon, 4)}
     # แทนที่จังหวัดที่ polygon เพี้ยนด้วยพิกัดจริง
     for name, pt in CENTROID_OVERRIDE.items():
@@ -329,7 +322,7 @@ def _point_in_geom(lon, lat, geom):
     return False
 
 
-def load_sample_points(js_path=None, max_pts=6):
+def load_sample_points(max_pts=6):
     """จุดตัวอย่างหลายจุดกระจายในเขตจังหวัด → { name: [{lat, lon}, ...] }
 
     Deterministic (ตาราง grid ตายตัว ไม่มี random) เพื่อให้ผลรันซ้ำได้เหมือนเดิม
@@ -337,8 +330,8 @@ def load_sample_points(js_path=None, max_pts=6):
     จังหวัดใน CENTROID_OVERRIDE (geometry เพี้ยน) ใช้จุด override จุดเดียว
     """
     grid = 5  # 5×5 candidate grid ต่อจังหวัด
-    geo = _load_geo(js_path)
-    centroids = load_centroids(js_path)
+    geo = _load_geo()
+    centroids = load_centroids()
     out = {}
     for feat in geo["features"]:
         name = feat["properties"]["name"]

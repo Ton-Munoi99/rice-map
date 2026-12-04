@@ -40,7 +40,7 @@ jobs:
         run: python scripts/fetch_rice_evi_district.py
 
       - name: Validate Rice EVI vs OAE (monitor overcount/drift)
-        # informational — ไม่ fail pipeline (ไม่ใส่ --strict) แค่รายงานใน log + เขียน json
+        # informational — ไม่ fail pipeline แค่รายงานใน log + เขียน json
         run: python scripts/validate_rice_evi.py
 
       - name: Commit and push

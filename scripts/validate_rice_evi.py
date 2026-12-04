@@ -7,7 +7,6 @@ scripts/validate_rice_evi.py
 อัตโนมัติ เช่น จังหวัดที่ EVI นับพื้นที่นาเกินจริงหลายเท่า (มักปนยาง/ปาล์ม)
 
 Run:  python scripts/validate_rice_evi.py            (รายงาน + เขียน validation json)
-      python scripts/validate_rice_evi.py --strict   (exit 1 ถ้ามีจังหวัด BAD)
 
 ใช้ต่อท้าย fetch_rice_evi.py ใน workflow เพื่อ monitor ทุกครั้งที่อัปเดต EVI
 เกณฑ์ ratio = rice_rai (EVI, GLAD-preferred) / พื้นที่ข้าว OAE (นาปี+นาปรัง, max ทุกปี)
@@ -74,8 +73,6 @@ def classify(ratio, oae_total):
 
 
 def main():
-    strict = "--strict" in sys.argv
-
     evi = json.load(open(os.path.join(REPO, "data", "rice-evi.json"), encoding="utf-8"))
     napi_rows = load_js_rows(os.path.join(REPO, "rice-data.js"), "window.RICE_DATA_ROWS")
     naprang_rows = load_js_rows(os.path.join(REPO, "naprang-data.js"), "window.NAPRANG_DATA_ROWS")
@@ -143,10 +140,6 @@ def main():
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     print(f"\n✅ Wrote {out_path}")
-
-    if strict and bad:
-        print(f"\n❌ --strict: {len(bad)} province(s) exceed {BAD:.0f}× OAE")
-        sys.exit(1)
 
 
 if __name__ == "__main__":

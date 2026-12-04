@@ -885,7 +885,7 @@ measurements and a schema-level consumer test exist.
 
 Before switching agents:
 
-1. Run `node scripts/check_syntax.js` and `git diff --check`.
+1. Run `--selftest` for each script you touched and `git diff --check`.
 2. Record browser checks and any known failure here.
 3. Commit the completed queue item with a narrow message.
 4. Leave unrelated generated-data changes out of that commit.
