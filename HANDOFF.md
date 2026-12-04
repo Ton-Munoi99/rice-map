@@ -14,7 +14,8 @@ Last updated: 2026-10-22 by Claude Code
   transcript and the git reflog). Both sessions share this worktree, so run `git status` and `git log`
   before editing.
   **Next:** after the 5 Dec 12:00 OAE task, check that `%LOCALAPPDATA%/rice-map-oae.log` ends with
-  "✅ push แล้ว" or "ไม่มีอะไรเปลี่ยน". That should be the first run of the no-retry script. Price lines no longer show `[direct]`.
+  "✅ push แล้ว". "ไม่มีอะไรเปลี่ยน" means the fetch failed (a successful run always
+  changes `updated_at`). That should be the first run of the no-retry script. Price lines no longer show `[direct]`.
   Also open: test the PWA install and the share button on a real phone; hotspots use NOAA-20 until
   Suomi-NPP returns (switches back by itself); in mid/late December, compare the 3-day and 4-day hotspot
   persistence filters again.
