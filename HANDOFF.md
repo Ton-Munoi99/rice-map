@@ -4,6 +4,21 @@ Last updated: 2026-10-22 by Claude Code
 
 ## Log
 
+- 2026-12-04 (Claude, repo-wide ponytail audit): All 10 proposed cuts are done and pushed, in two commits.
+  `1272fd64`: removed the Firecrawl fallback for OAE prices (fertilizer prices still need
+  `FIRECRAWL_API_KEY`), `check_syntax.js`, `--strict`, unused `riceutils.py` options, unused CSS and the zoom
+  wrappers. `7f63a88a`: `rice-data.js` is gone and `rice-data.csv` is the only copy; `estimate_2569.py`
+  replaces the two old estimate scripts; no hardcoded FOB price. The old and new pipelines give the same
+  770 rows, and all 19 layer buttons work without console errors.
+  `7f63a88a` came from a second Claude session that the owner forked from this one (confirmed in its
+  transcript and the git reflog). Both sessions share this worktree, so run `git status` and `git log`
+  before editing.
+  **Next:** after the 5 Dec 12:00 OAE task, check that `%LOCALAPPDATA%/rice-map-oae.log` ends with
+  "✅ push แล้ว" or "ไม่มีอะไรเปลี่ยน". That should be the first run of the no-retry script. Price lines no longer show `[direct]`.
+  Also open: test the PWA install and the share button on a real phone; hotspots use NOAA-20 until
+  Suomi-NPP returns (switches back by itself); in mid/late December, compare the 3-day and 4-day hotspot
+  persistence filters again.
+
 - 2026-12-04 (Claude): Trimmed three things from the 27 Nov work. `local-oae-refresh.sh` pushes once, with no
   retry loop: a rejected push is simply redone by the next daily run. `sw.js` no longer deletes old caches
   (one cache name, overwritten network-first), so `rice-map-v1` never needs a bump. `applyHash` matches the
