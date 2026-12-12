@@ -4,6 +4,14 @@ Last updated: 2026-10-22 by Claude Code
 
 ## Log
 
+- 2026-12-12 (Claude): The miller half of `prices-live.json` could freeze unnoticed: `fetch_miller_prices.py`
+  returned exit 0 when a PDF was found but could not be parsed, and the freshness monitor reads only the
+  file's commit age, which the owner's daily OAE push keeps fresh. Now the empty-extract, too-few-provinces and
+  out-of-range paths `exit 1`; no-new-PDF and already-stored stay exit 0. `check_data_freshness.py` also
+  reads `provincial_prices.updated_at` (`JSON_FIELD_MAX_AGE_DAYS`, 10 days for long holidays). Tested with
+  stubbed PDFs and a faked old date. Known, unchanged: Bueng Kan has no district outline. No browser check
+  this session (scripts only).
+
 - 2026-12-04 (Claude, repo-wide ponytail audit): All 10 proposed cuts are done and pushed, in two commits.
   `1272fd64`: removed the Firecrawl fallback for OAE prices (fertilizer prices still need
   `FIRECRAWL_API_KEY`), `check_syntax.js`, `--strict`, unused `riceutils.py` options, unused CSS and the zoom

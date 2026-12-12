@@ -19,6 +19,7 @@ PDF Structure (3 หน้า):
 
 import os
 import re
+import sys
 import json
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -346,15 +347,18 @@ def main():
     print(f"\n[extract] PDF วันที่ {date_str}...")
     prices = extract_prices_from_bytes(pdf_bytes, date_str)
 
+    # exit 1 ในจุดที่ "เจอ PDF แต่แกะไม่ได้" → workflow แดง → GitHub อีเมลเจ้าของ
+    # (เดิม return เฉยๆ = เขียว ราคาโรงสีค้างเงียบ เพราะ freshness monitor มองไม่เห็น:
+    #  prices-live.json ถูก commit ทุกวันโดยงาน OAE บนเครื่องเจ้าของ)
     if not prices:
-        print("[warn] ดึงราคาไม่ได้ — PDF format อาจเปลี่ยน")
-        return
+        print("[ERROR] ดึงราคาไม่ได้ — PDF format อาจเปลี่ยน")
+        sys.exit(1)
 
     # ── จำนวนจังหวัด: PDF ที่แกะได้ไม่ครบจะเขียนทับเหลือไม่กี่จังหวัด (ปกติ 29)
     prev_n = len(existing.get("provincial_prices", {}).get("data", {}))
     if prev_n and len(prices) < prev_n * 0.5:
         print(f"[ERROR] แกะได้ {len(prices)} จังหวัด (รอบก่อน {prev_n}) — ไม่บันทึก")
-        return
+        sys.exit(1)
 
     # ── Sanity-check: ราคาความชื้น 15% ควรอยู่ในช่วง 6,500–12,000 บาท/ตัน
     # ถ้าต่ำกว่า 6,500 แสดงว่าอาจดึงคอลัมน์ 25% มาแทน → หยุดทันที
@@ -374,7 +378,7 @@ def main():
         print(f"[ERROR] ราคาผิดปกติ — ไม่บันทึก! อาจดึงคอลัมน์ผิด:")
         for s in suspicious:
             print(f"  ⚠ {s}")
-        return
+        sys.exit(1)
 
     result = {
         **existing,
