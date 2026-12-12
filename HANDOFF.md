@@ -4,6 +4,13 @@ Last updated: 2026-10-22 by Claude Code
 
 ## Log
 
+- 2026-12-12 (Claude, follow-up): Same class as the miller case in 4 more places: files re-committed every run
+  even when the source is frozen (TREA FOB via `usd_thb`, dam via `fetched_at`, ThaiWater water level and rain
+  stations via fetch-time `updated_at`, SMAP soil moisture and MOD13Q1 EVI via `updated` = run day). The freshness
+  monitor now has a second layer, `SOURCE_DATE_CHECKS`, reading each file's real data date (the miller check moved
+  into it). Limits: FOB 16d, dam 4d, median station `dt` 1d, soil `period_end` 16d, EVI 75d. `--selftest` added
+  (not run in CI). Already guarded, left alone: FIRMS, storms, GSMaP, Mekong, fertilizer, OAE.
+
 - 2026-12-12 (Claude): The miller half of `prices-live.json` could freeze unnoticed: `fetch_miller_prices.py`
   returned exit 0 when a PDF was found but could not be parsed, and the freshness monitor reads only the
   file's commit age, which the owner's daily OAE push keeps fresh. Now the empty-extract, too-few-provinces and

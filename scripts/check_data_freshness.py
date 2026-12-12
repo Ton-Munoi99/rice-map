@@ -2,15 +2,16 @@
 """
 Data freshness monitor — เช็คว่าไฟล์ใน data/ ถูก commit ล่าสุดเกินรอบ cron ไหม
 
-กลไกเดียวครอบทุกไฟล์: อายุ commit ล่าสุด (git log) เทียบ threshold ต่อไฟล์
-ไม่ parse _meta เพราะ 4-5 ไฟล์ไม่มี และ commit age สะท้อนว่า cron ทำงานจริง
+ชั้นที่ 1 ครอบทุกไฟล์: อายุ commit ล่าสุด (git log) เทียบ threshold ต่อไฟล์ — บอกว่า cron ทำงานจริง
+ชั้นที่ 2 (SOURCE_DATE_CHECKS): วันที่ของข้อมูลต้นทางในไฟล์ — สำหรับไฟล์ที่ commit ทุกรอบ
+แม้ต้นทางค้าง (มีค่าที่เปลี่ยนทุกรอบ เช่น เวลาที่ดึง/อัตราแลกเปลี่ยน)
 
 Exit 1 เมื่อมีไฟล์ stale → workflow แดง → GitHub ส่งอีเมลแจ้งเจ้าของอัตโนมัติ
 (นี่คือช่องทางแจ้งเตือน — ไม่ต้องมีโค้ดจัดการ issue)
 Run in CI with fetch-depth: 0 (ต้องมี git history)
 """
 import json, subprocess, sys, time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 # ponytail: threshold = ~3 เท่าของรอบ cron กันเตือนหลอกจาก run พลาดครั้งเดียว/วันหยุด
 MAX_AGE_DAYS = {
@@ -46,21 +47,52 @@ MAX_AGE_DAYS = {
 # เพิ่ม workflow ที่เขียนไฟล์ใหม่เมื่อไหร่ ให้เพิ่มไฟล์นั้นที่นี่ด้วย — fertilizer-prices
 # เคยหลุดรายการนี้ ทำให้ FIRECRAWL_API_KEY หายไปเงียบๆ 2 สัปดาห์โดยไม่มีอะไรเตือน
 
-# ไฟล์ที่ 2 งานเขียนร่วมกัน — อายุ commit บอกได้แค่ว่ามีงานใดงานหนึ่งยังเดิน
-# จึงเช็ก updated_at ของแต่ละครึ่งแยก: (ไฟล์, คีย์ใน JSON, วันสูงสุด)
-# prices-live.json: ครึ่ง OAE commit ทุกวันจากเครื่องเจ้าของ (มี watchdog ของตัวเองใน update-oae-prices.yml)
-#   ครึ่งโรงสี (provincial_prices) PDF ออก จ/พ/ศ — 10 วันเผื่อวันหยุดยาว (สงกรานต์/ปีใหม่)
-JSON_FIELD_MAX_AGE_DAYS = [
-    ("prices-live.json", "provincial_prices", 10),
+# อายุ commit จับไม่ได้เมื่อไฟล์ถูกเขียนใหม่ทุกรอบทั้งที่ข้อมูลต้นทางค้าง
+# (ค่าที่เปลี่ยนทุกรอบ เช่น เวลาที่ดึง หรืออัตราแลกเปลี่ยน ทำให้มี commit ทุกวัน)
+# จึงอ่าน "วันที่ของข้อมูลจริง" ในไฟล์มาเทียบด้วย: (ป้าย, ไฟล์, ฟังก์ชันคืน epoch, วันสูงสุด)
+BKK = timezone(timedelta(hours=7))
+
+
+def _iso(ts):
+    """ISO datetime/date → epoch · ไม่มี timezone = เวลาไทย"""
+    dt = datetime.fromisoformat(ts)
+    return (dt if dt.tzinfo else dt.replace(tzinfo=BKK)).timestamp()
+
+
+def _median_station_dt(d):
+    """เวลาวัดจริงของสถานีกลางๆ (median) — สถานีเดียวค้างไม่ทำให้เตือน แต่ทั้งระบบค้างจะเตือน"""
+    ts = sorted(s["dt"] for s in d["stations"] if s.get("dt"))
+    return _iso(ts[len(ts) // 2])
+
+
+SOURCE_DATE_CHECKS = [
+    # prices-live.json 2 งานเขียนร่วมกัน: ครึ่ง OAE commit ทุกวันจากเครื่องเจ้าของ (มี watchdog
+    #   ของตัวเองใน update-oae-prices.yml) ครึ่งโรงสี PDF ออก จ/พ/ศ — 10 วันเผื่อวันหยุดยาว
+    ("prices-live.json:provincial_prices", "prices-live.json",
+     lambda d: _iso(d["provincial_prices"]["updated_at"]), 10),
+    # usd_thb เปลี่ยนทุกวัน → commit ทุกวัน · TREA ออกราคาสัปดาห์ละครั้ง (พุธ) เผื่อหยุดยาว 1 รอบ
+    ("trea-fob.json:date", "trea-fob.json",
+     lambda d: datetime.strptime(d["date"], "%d %b %Y").replace(tzinfo=BKK).timestamp(), 16),
+    # fetched_at เปลี่ยนทุกรอบ · updated = วันที่ของ RID API (ปกติช้า 1 วัน)
+    ("dam-water.json:_meta.updated", "dam-water.json", lambda d: _iso(d["_meta"]["updated"]), 4),
+    # updated_at = เวลาที่ดึง ไม่ใช่เวลาที่สถานีวัด · flood-status ใช้ข้อมูลชุดนี้ต่อ
+    ("water-level.json:station dt", "water-level.json", _median_station_dt, 1),
+    ("rain-stations.json:station dt", "rain-stations.json", _median_station_dt, 1),
+    # updated = วันที่รันเสมอ · SMAP ช้า ~3-5 วัน + รันรายสัปดาห์
+    ("soil-moisture.json:period_end", "soil-moisture.json",
+     lambda d: _iso(d["_meta"]["period_end"]), 16),
+    # MOD13Q1 ภาพล่าสุดตอนรัน (วันที่ 20) อายุ ~3-5 สัปดาห์ + รอรอบถัดไปอีกเดือน
+    ("rice-evi.json:period_end", "rice-evi.json", lambda d: _iso(d["_meta"]["period_end"]), 75),
+    ("rice-evi-district.json:period", "rice-evi-district.json",
+     lambda d: _iso(d["_meta"]["period"].split(" to ")[1]), 75),
 ]
 
 
-def json_field_age_days(path, key, now):
+def source_age_days(path, getter, now):
     try:
         with open(path, encoding="utf-8") as f:
-            ts = json.load(f)[key]["updated_at"]
-        return (now - datetime.fromisoformat(ts).timestamp()) / 86400
-    except (OSError, ValueError, KeyError, TypeError):
+            return (now - getter(json.load(f))) / 86400
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError):
         return None
 
 
@@ -69,7 +101,33 @@ def last_commit_ts(path):
     return int(out) if out else None
 
 
+def _selftest():
+    now = datetime(2026, 12, 12, 12, tzinfo=BKK).timestamp()
+    g = dict((c[0], c[2]) for c in SOURCE_DATE_CHECKS)
+    age = lambda label, d: round((now - g[label](d)) / 86400, 2)
+    assert age("trea-fob.json:date", {"date": "9 Dec 2026"}) == 3.5
+    assert age("dam-water.json:_meta.updated", {"_meta": {"updated": "2026-12-11"}}) == 1.5
+    st = {"stations": [{"dt": "2026-12-01 06:00"}, {"dt": "2026-12-12 06:00"}, {"dt": "2026-12-12 06:00"}, {"dt": ""}]}
+    assert age("water-level.json:station dt", st) == 0.25          # สถานีค้างตัวเดียวไม่ลาก median
+    assert age("rice-evi-district.json:period", {"_meta": {"period": "2026-09-30 to 2026-10-31"}}) == 42.5
+    assert age("prices-live.json:provincial_prices",
+               {"provincial_prices": {"updated_at": "2026-12-09T05:00:00+00:00"}}) == 3.0
+    # ไฟล์ไม่มีวันที่ / รูปแบบเปลี่ยน = ถือว่าค้าง (None)
+    import tempfile, os
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"date": "Dec 9"}, f)
+    try:
+        assert source_age_days(f.name, g["trea-fob.json:date"], now) is None
+        assert source_age_days(f.name, g["dam-water.json:_meta.updated"], now) is None
+    finally:
+        os.unlink(f.name)
+    print("selftest ok")
+
+
 def main():
+    if "--selftest" in sys.argv:
+        _selftest()
+        return
     now = time.time()
     stale, rows = [], []
     for name, max_days in sorted(MAX_AGE_DAYS.items()):
@@ -84,12 +142,11 @@ def main():
             stale.append(name)
         rows.append((name, f"{age:.1f}d", max_days, "ok" if ok else "STALE"))
 
-    for name, key, max_days in JSON_FIELD_MAX_AGE_DAYS:
-        label = f"{name}:{key}"
-        age = json_field_age_days(f"data/{name}", key, now)
+    for label, name, getter, max_days in SOURCE_DATE_CHECKS:
+        age = source_age_days(f"data/{name}", getter, now)
         if age is None:
             stale.append(label)
-            rows.append((label, "NO updated_at", max_days, "STALE"))
+            rows.append((label, "NO DATE", max_days, "STALE"))
             continue
         ok = age <= max_days
         if not ok:
