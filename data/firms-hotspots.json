@@ -1,27 +1,27 @@
 {
  "_meta": {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "source": "NASA FIRMS · VIIRS 375 m (NOAA-20) · NRT",
   "satellite": "NOAA-20",
   "source_url": "https://firms.modaps.eosdis.nasa.gov/",
   "window": {
-   "from": "2026-12-04",
-   "to": "2026-12-10",
+   "from": "2026-12-05",
+   "to": "2026-12-11",
    "days": 7,
    "tz": "UTC (acq_date ของดาวเทียม)"
   },
-  "provinces_with_hotspots": 58,
-  "total_in_provinces": 1424,
+  "provinces_with_hotspots": 60,
+  "total_in_provinces": 1636,
   "excluded": {
-   "low_confidence": 168,
-   "persistent_heat_source": 282,
-   "persistent_cells": 169
+   "low_confidence": 204,
+   "persistent_heat_source": 384,
+   "persistent_cells": 232
   },
   "unplaced": {
-   "near_border_unassigned": 46,
-   "outside_thailand": 623
+   "near_border_unassigned": 51,
+   "outside_thailand": 679
   },
-  "region_rows": 12997,
+  "region_rows": 13114,
   "landuse": {
    "source": "กรมพัฒนาที่ดิน · แผนที่สภาพการใช้ที่ดิน 1:25,000 (CC BY-NC-ND)",
    "years": [
@@ -39,14 +39,15 @@
  },
  "provinces": {
   "Mae Hong Son": {
-   "count_7d": 8,
-   "last_date": "2026-12-10",
-   "frp_mw": 19.3,
+   "count_7d": 11,
+   "last_date": "2026-12-11",
+   "frp_mw": 39.1,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 2,
+    "rice": 4,
     "other": 2,
-    "other_crop": 4
+    "other_crop": 3,
+    "forest": 2
    },
    "landuse_year": 2564
   },
@@ -75,10 +76,14 @@
    "near_border_unassigned": 0
   },
   "Ranong": {
-   "count_7d": 0,
-   "last_date": null,
-   "frp_mw": 0.0,
-   "near_border_unassigned": 0
+   "count_7d": 1,
+   "last_date": "2026-12-11",
+   "frp_mw": 2.0,
+   "near_border_unassigned": 0,
+   "crops": {
+    "other_crop": 1
+   },
+   "landuse_year": 2564
   },
   "Surat Thani": {
    "count_7d": 2,
@@ -91,10 +96,14 @@
    "landuse_year": 2564
   },
   "Krabi": {
-   "count_7d": 0,
-   "last_date": null,
-   "frp_mw": 0.0,
-   "near_border_unassigned": 0
+   "count_7d": 1,
+   "last_date": "2026-12-11",
+   "frp_mw": 0.8,
+   "near_border_unassigned": 0,
+   "crops": {
+    "forest": 1
+   },
+   "landuse_year": 2563
   },
   "Phatthalung": {
    "count_7d": 0,
@@ -131,44 +140,44 @@
    "near_border_unassigned": 0
   },
   "Chiang Rai": {
-   "count_7d": 94,
-   "last_date": "2026-12-10",
-   "frp_mw": 508.4,
+   "count_7d": 106,
+   "last_date": "2026-12-11",
+   "frp_mw": 549.6,
    "near_border_unassigned": 7,
    "crops": {
-    "rice": 50,
-    "other_crop": 12,
-    "corn": 17,
+    "other_crop": 13,
+    "rice": 60,
+    "corn": 19,
     "other": 2,
-    "forest": 12,
+    "forest": 11,
     "cassava": 1
    },
    "landuse_year": 2563
   },
   "Chiang Mai": {
-   "count_7d": 34,
-   "last_date": "2026-12-10",
-   "frp_mw": 152.9,
+   "count_7d": 51,
+   "last_date": "2026-12-11",
+   "frp_mw": 206.7,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 11,
     "other": 2,
-    "other_crop": 9,
-    "forest": 7,
+    "rice": 15,
+    "other_crop": 13,
+    "forest": 15,
     "corn": 4,
-    "unmapped": 1
+    "unmapped": 2
    },
    "landuse_year": 2567
   },
   "Lampang": {
-   "count_7d": 14,
-   "last_date": "2026-12-10",
-   "frp_mw": 41.9,
+   "count_7d": 18,
+   "last_date": "2026-12-11",
+   "frp_mw": 56.1,
    "near_border_unassigned": 0,
    "crops": {
-    "forest": 3,
+    "forest": 5,
     "other": 1,
-    "rice": 6,
+    "rice": 8,
     "other_crop": 1,
     "corn": 2,
     "industry": 1
@@ -176,49 +185,50 @@
    "landuse_year": 2564
   },
   "Lamphun": {
-   "count_7d": 4,
-   "last_date": "2026-12-10",
-   "frp_mw": 13.0,
+   "count_7d": 6,
+   "last_date": "2026-12-11",
+   "frp_mw": 20.5,
    "near_border_unassigned": 0,
    "crops": {
-    "other_crop": 3,
-    "forest": 1
+    "other_crop": 4,
+    "forest": 2
    },
    "landuse_year": 2563
   },
   "Nan": {
-   "count_7d": 37,
-   "last_date": "2026-12-10",
-   "frp_mw": 230.1,
+   "count_7d": 46,
+   "last_date": "2026-12-11",
+   "frp_mw": 273.2,
    "near_border_unassigned": 7,
    "crops": {
-    "rice": 8,
-    "other_crop": 19,
-    "forest": 7,
-    "corn": 3
+    "rice": 7,
+    "forest": 11,
+    "other_crop": 22,
+    "corn": 6
    },
    "landuse_year": 2567
   },
   "Phayao": {
-   "count_7d": 58,
-   "last_date": "2026-12-10",
-   "frp_mw": 185.0,
+   "count_7d": 69,
+   "last_date": "2026-12-11",
+   "frp_mw": 207.7,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 55,
+    "rice": 63,
     "corn": 1,
-    "forest": 2
+    "forest": 2,
+    "other_crop": 2,
+    "other": 1
    },
    "landuse_year": 2567
   },
   "Phrae": {
-   "count_7d": 29,
-   "last_date": "2026-12-10",
-   "frp_mw": 92.6,
+   "count_7d": 31,
+   "last_date": "2026-12-11",
+   "frp_mw": 95.3,
    "near_border_unassigned": 0,
    "crops": {
-    "other_crop": 1,
-    "rice": 24,
+    "rice": 27,
     "corn": 2,
     "other": 1,
     "forest": 1
@@ -226,178 +236,180 @@
    "landuse_year": 2563
   },
   "Phitsanulok": {
-   "count_7d": 63,
-   "last_date": "2026-12-10",
-   "frp_mw": 307.4,
+   "count_7d": 66,
+   "last_date": "2026-12-11",
+   "frp_mw": 312.4,
    "near_border_unassigned": 0,
    "crops": {
     "rice": 49,
     "other": 1,
     "other_crop": 5,
-    "sugarcane": 5,
-    "cassava": 1,
+    "sugarcane": 6,
+    "cassava": 3,
     "forest": 1,
     "corn": 1
    },
    "landuse_year": 2564
   },
   "Sukhothai": {
-   "count_7d": 26,
-   "last_date": "2026-12-10",
-   "frp_mw": 88.6,
+   "count_7d": 30,
+   "last_date": "2026-12-11",
+   "frp_mw": 98.7,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 22,
-    "other_crop": 1,
-    "sugarcane": 2,
-    "corn": 1
+    "rice": 23,
+    "other_crop": 2,
+    "sugarcane": 3,
+    "corn": 1,
+    "other": 1
    },
    "landuse_year": 2564
   },
   "Uttaradit": {
-   "count_7d": 102,
-   "last_date": "2026-12-10",
-   "frp_mw": 483.3,
+   "count_7d": 93,
+   "last_date": "2026-12-11",
+   "frp_mw": 428.2,
    "near_border_unassigned": 2,
    "crops": {
-    "rice": 83,
-    "other_crop": 5,
+    "rice": 75,
     "corn": 4,
     "other": 3,
     "forest": 4,
+    "other_crop": 4,
     "cassava": 2,
     "sugarcane": 1
    },
    "landuse_year": 2563
   },
   "Kanchanaburi": {
-   "count_7d": 14,
-   "last_date": "2026-12-10",
-   "frp_mw": 56.6,
+   "count_7d": 13,
+   "last_date": "2026-12-11",
+   "frp_mw": 55.7,
    "near_border_unassigned": 0,
    "crops": {
-    "corn": 1,
-    "forest": 4,
     "sugarcane": 1,
     "cassava": 6,
-    "rice": 1,
+    "forest": 3,
+    "rice": 2,
     "other_crop": 1
    },
    "landuse_year": 2568
   },
   "Kamphaeng Phet": {
-   "count_7d": 48,
-   "last_date": "2026-12-10",
-   "frp_mw": 202.5,
+   "count_7d": 50,
+   "last_date": "2026-12-11",
+   "frp_mw": 203.1,
    "near_border_unassigned": 0,
    "crops": {
-    "other_crop": 2,
     "rice": 37,
-    "industry": 2,
-    "sugarcane": 3,
-    "cassava": 4
+    "industry": 1,
+    "cassava": 5,
+    "other_crop": 2,
+    "sugarcane": 4,
+    "other": 1
    },
    "landuse_year": 2567
   },
   "Phichit": {
-   "count_7d": 96,
-   "last_date": "2026-12-10",
-   "frp_mw": 482.5,
+   "count_7d": 121,
+   "last_date": "2026-12-11",
+   "frp_mw": 589.9,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 86,
-    "sugarcane": 7,
+    "rice": 111,
     "industry": 1,
+    "sugarcane": 7,
     "other_crop": 1,
     "cassava": 1
    },
    "landuse_year": 2563
   },
   "Phetchabun": {
-   "count_7d": 42,
-   "last_date": "2026-12-10",
-   "frp_mw": 211.6,
+   "count_7d": 48,
+   "last_date": "2026-12-11",
+   "frp_mw": 216.9,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 33,
     "other": 2,
     "industry": 1,
+    "rice": 38,
     "sugarcane": 1,
-    "corn": 5
+    "corn": 5,
+    "other_crop": 1
    },
    "landuse_year": 2563
   },
   "Suphan Buri": {
-   "count_7d": 9,
-   "last_date": "2026-12-07",
-   "frp_mw": 33.3,
+   "count_7d": 14,
+   "last_date": "2026-12-11",
+   "frp_mw": 47.5,
    "near_border_unassigned": 0,
    "crops": {
-    "sugarcane": 1,
-    "rice": 8
+    "rice": 13,
+    "sugarcane": 1
    },
    "landuse_year": 2568
   },
   "Tak": {
-   "count_7d": 31,
-   "last_date": "2026-12-10",
-   "frp_mw": 116.8,
+   "count_7d": 40,
+   "last_date": "2026-12-11",
+   "frp_mw": 140.1,
    "near_border_unassigned": 1,
    "crops": {
-    "rice": 14,
-    "corn": 4,
-    "cassava": 1,
-    "forest": 3,
-    "other_crop": 5,
-    "sugarcane": 3,
+    "corn": 5,
+    "rice": 13,
+    "cassava": 2,
+    "forest": 7,
+    "other_crop": 8,
+    "sugarcane": 4,
     "other": 1
    },
    "landuse_year": 2564
   },
   "Uthai Thani": {
    "count_7d": 4,
-   "last_date": "2026-12-06",
-   "frp_mw": 21.8,
+   "last_date": "2026-12-11",
+   "frp_mw": 17.0,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 2,
-    "sugarcane": 1,
-    "cassava": 1
+    "rice": 1,
+    "cassava": 1,
+    "sugarcane": 2
    },
    "landuse_year": 2563
   },
   "Ang Thong": {
-   "count_7d": 6,
+   "count_7d": 5,
    "last_date": "2026-12-08",
-   "frp_mw": 28.8,
+   "frp_mw": 19.6,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 5,
+    "rice": 4,
     "industry": 1
    },
    "landuse_year": 2568
   },
   "Chai Nat": {
-   "count_7d": 12,
-   "last_date": "2026-12-09",
-   "frp_mw": 65.8,
+   "count_7d": 18,
+   "last_date": "2026-12-11",
+   "frp_mw": 85.2,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 11,
+    "rice": 17,
     "other": 1
    },
    "landuse_year": 2567
   },
   "Lop Buri": {
-   "count_7d": 19,
-   "last_date": "2026-12-10",
-   "frp_mw": 90.8,
+   "count_7d": 23,
+   "last_date": "2026-12-11",
+   "frp_mw": 102.6,
    "near_border_unassigned": 0,
    "crops": {
-    "sugarcane": 2,
-    "rice": 2,
+    "sugarcane": 4,
+    "rice": 3,
     "corn": 2,
-    "other_crop": 6,
+    "other_crop": 7,
     "other": 1,
     "cassava": 2,
     "industry": 4
@@ -415,26 +427,26 @@
    "landuse_year": 2568
   },
   "Prachin Buri": {
-   "count_7d": 3,
-   "last_date": "2026-12-06",
-   "frp_mw": 8.0,
+   "count_7d": 4,
+   "last_date": "2026-12-11",
+   "frp_mw": 17.2,
    "near_border_unassigned": 0,
    "crops": {
-    "other_crop": 2,
+    "other_crop": 3,
     "industry": 1
    },
    "landuse_year": 2568
   },
   "Nakhon Sawan": {
-   "count_7d": 106,
-   "last_date": "2026-12-10",
-   "frp_mw": 456.8,
+   "count_7d": 138,
+   "last_date": "2026-12-11",
+   "frp_mw": 595.2,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 98,
+    "rice": 127,
     "other": 2,
-    "sugarcane": 3,
-    "cassava": 3
+    "sugarcane": 5,
+    "cassava": 4
    },
    "landuse_year": 2563
   },
@@ -450,34 +462,31 @@
    "landuse_year": 2568
   },
   "Pathum Thani": {
-   "count_7d": 1,
-   "last_date": "2026-12-07",
-   "frp_mw": 6.3,
+   "count_7d": 3,
+   "last_date": "2026-12-11",
+   "frp_mw": 9.8,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 1
+    "rice": 1,
+    "other": 2
    },
    "landuse_year": 2568
   },
   "Sing Buri": {
-   "count_7d": 2,
-   "last_date": "2026-12-04",
-   "frp_mw": 16.1,
-   "near_border_unassigned": 0,
-   "crops": {
-    "rice": 2
-   },
-   "landuse_year": 2566
+   "count_7d": 0,
+   "last_date": null,
+   "frp_mw": 0.0,
+   "near_border_unassigned": 0
   },
   "Saraburi": {
-   "count_7d": 14,
-   "last_date": "2026-12-09",
-   "frp_mw": 42.1,
+   "count_7d": 15,
+   "last_date": "2026-12-11",
+   "frp_mw": 46.7,
    "near_border_unassigned": 0,
    "crops": {
-    "industry": 6,
-    "rice": 6,
+    "rice": 8,
     "forest": 1,
+    "industry": 5,
     "other": 1
    },
    "landuse_year": 2568
@@ -501,22 +510,29 @@
    "near_border_unassigned": 0
   },
   "Phetchaburi": {
-   "count_7d": 5,
-   "last_date": "2026-12-07",
-   "frp_mw": 13.9,
+   "count_7d": 7,
+   "last_date": "2026-12-11",
+   "frp_mw": 28.3,
    "near_border_unassigned": 0,
    "crops": {
-    "other": 1,
-    "forest": 1,
-    "other_crop": 3
+    "other_crop": 3,
+    "industry": 3,
+    "rice": 1
    },
    "landuse_year": 2568
   },
   "Prachuap Khiri Khan": {
-   "count_7d": 0,
-   "last_date": null,
-   "frp_mw": 0.0,
-   "near_border_unassigned": 3
+   "count_7d": 8,
+   "last_date": "2026-12-11",
+   "frp_mw": 121.2,
+   "near_border_unassigned": 3,
+   "crops": {
+    "other_crop": 3,
+    "industry": 3,
+    "rice": 1,
+    "other": 1
+   },
+   "landuse_year": 2568
   },
   "Ratchaburi": {
    "count_7d": 2,
@@ -547,46 +563,47 @@
    "near_border_unassigned": 0
   },
   "Si Sa Ket": {
-   "count_7d": 13,
-   "last_date": "2026-12-08",
-   "frp_mw": 43.3,
+   "count_7d": 15,
+   "last_date": "2026-12-11",
+   "frp_mw": 51.3,
    "near_border_unassigned": 1,
    "crops": {
-    "rice": 10,
+    "rice": 12,
     "other_crop": 2,
     "other": 1
    },
    "landuse_year": 2565
   },
   "Ubon Ratchathani": {
-   "count_7d": 22,
-   "last_date": "2026-12-08",
-   "frp_mw": 99.1,
-   "near_border_unassigned": 0,
+   "count_7d": 26,
+   "last_date": "2026-12-11",
+   "frp_mw": 120.1,
+   "near_border_unassigned": 3,
    "crops": {
-    "rice": 20,
+    "rice": 23,
     "cassava": 1,
-    "other": 1
+    "other": 2
    },
    "landuse_year": 2565
   },
   "Amnat Charoen": {
-   "count_7d": 2,
-   "last_date": "2026-12-06",
-   "frp_mw": 5.4,
+   "count_7d": 3,
+   "last_date": "2026-12-11",
+   "frp_mw": 13.0,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 2
+    "rice": 2,
+    "other": 1
    },
    "landuse_year": 2566
   },
   "Yasothon": {
-   "count_7d": 14,
-   "last_date": "2026-12-10",
-   "frp_mw": 51.7,
+   "count_7d": 20,
+   "last_date": "2026-12-11",
+   "frp_mw": 71.9,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 9,
+    "rice": 15,
     "other_crop": 2,
     "other": 2,
     "sugarcane": 1
@@ -605,14 +622,14 @@
    "landuse_year": 2567
   },
   "Chachoengsao": {
-   "count_7d": 4,
-   "last_date": "2026-12-09",
-   "frp_mw": 9.6,
+   "count_7d": 5,
+   "last_date": "2026-12-11",
+   "frp_mw": 12.8,
    "near_border_unassigned": 0,
    "crops": {
     "cassava": 1,
     "rice": 1,
-    "other_crop": 2
+    "other_crop": 3
    },
    "landuse_year": 2567
   },
@@ -627,25 +644,24 @@
    "landuse_year": 2568
   },
   "Sa Kaeo": {
-   "count_7d": 8,
-   "last_date": "2026-12-10",
-   "frp_mw": 56.6,
+   "count_7d": 9,
+   "last_date": "2026-12-11",
+   "frp_mw": 59.1,
    "near_border_unassigned": 2,
    "crops": {
     "sugarcane": 1,
-    "rice": 2,
+    "rice": 3,
     "other_crop": 4,
     "cassava": 1
    },
    "landuse_year": 2568
   },
   "Rayong": {
-   "count_7d": 4,
+   "count_7d": 3,
    "last_date": "2026-12-06",
-   "frp_mw": 8.2,
+   "frp_mw": 7.2,
    "near_border_unassigned": 0,
    "crops": {
-    "other_crop": 1,
     "industry": 3
    },
    "landuse_year": 2567
@@ -654,159 +670,162 @@
    "count_7d": 1,
    "last_date": "2026-12-06",
    "frp_mw": 2.5,
-   "near_border_unassigned": 1,
+   "near_border_unassigned": 2,
    "crops": {
     "rice": 1
    },
    "landuse_year": 2568
   },
   "Buri Ram": {
-   "count_7d": 46,
-   "last_date": "2026-12-10",
-   "frp_mw": 238.6,
+   "count_7d": 51,
+   "last_date": "2026-12-11",
+   "frp_mw": 240.3,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 42,
-    "sugarcane": 3,
+    "rice": 46,
+    "sugarcane": 4,
     "other": 1
    },
    "landuse_year": 2565
   },
   "Chaiyaphum": {
-   "count_7d": 27,
-   "last_date": "2026-12-10",
-   "frp_mw": 136.5,
+   "count_7d": 31,
+   "last_date": "2026-12-11",
+   "frp_mw": 146.7,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 18,
+    "rice": 21,
     "sugarcane": 8,
-    "other": 1
+    "other": 1,
+    "cassava": 1
    },
    "landuse_year": 2565
   },
   "Khon Kaen": {
-   "count_7d": 31,
-   "last_date": "2026-12-10",
-   "frp_mw": 110.2,
+   "count_7d": 32,
+   "last_date": "2026-12-11",
+   "frp_mw": 114.0,
    "near_border_unassigned": 0,
    "crops": {
-    "other": 4,
-    "rice": 16,
+    "other": 3,
+    "rice": 18,
     "sugarcane": 9,
     "cassava": 2
    },
    "landuse_year": 2565
   },
   "Kalasin": {
-   "count_7d": 52,
-   "last_date": "2026-12-10",
-   "frp_mw": 199.0,
+   "count_7d": 59,
+   "last_date": "2026-12-11",
+   "frp_mw": 231.6,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 42,
-    "other": 3,
+    "other": 4,
+    "rice": 47,
     "forest": 2,
     "other_crop": 2,
     "sugarcane": 1,
-    "cassava": 2
+    "cassava": 3
    },
    "landuse_year": 2566
   },
   "Maha Sarakham": {
    "count_7d": 37,
-   "last_date": "2026-12-10",
-   "frp_mw": 188.1,
+   "last_date": "2026-12-11",
+   "frp_mw": 182.2,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 27,
-    "other": 8,
+    "rice": 25,
+    "other": 10,
     "other_crop": 2
    },
    "landuse_year": 2565
   },
   "Nakhon Ratchasima": {
-   "count_7d": 44,
-   "last_date": "2026-12-10",
-   "frp_mw": 215.0,
+   "count_7d": 52,
+   "last_date": "2026-12-11",
+   "frp_mw": 252.4,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 36,
+    "rice": 42,
     "sugarcane": 1,
-    "cassava": 3,
+    "cassava": 4,
     "other_crop": 3,
-    "corn": 1
+    "corn": 1,
+    "other": 1
    },
    "landuse_year": 2566
   },
   "Roi Et": {
-   "count_7d": 72,
-   "last_date": "2026-12-10",
-   "frp_mw": 413.7,
+   "count_7d": 77,
+   "last_date": "2026-12-11",
+   "frp_mw": 425.4,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 70,
+    "rice": 75,
     "other": 2
    },
    "landuse_year": 2565
   },
   "Surin": {
-   "count_7d": 64,
-   "last_date": "2026-12-10",
-   "frp_mw": 276.3,
+   "count_7d": 77,
+   "last_date": "2026-12-11",
+   "frp_mw": 330.2,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 55,
+    "rice": 67,
     "other": 4,
-    "sugarcane": 4,
+    "sugarcane": 5,
     "other_crop": 1
    },
    "landuse_year": 2565
   },
   "Loei": {
-   "count_7d": 17,
-   "last_date": "2026-12-10",
-   "frp_mw": 66.1,
+   "count_7d": 16,
+   "last_date": "2026-12-11",
+   "frp_mw": 50.1,
    "near_border_unassigned": 0,
    "crops": {
-    "corn": 6,
-    "rice": 4,
-    "other": 2,
+    "rice": 5,
+    "other": 3,
     "forest": 1,
+    "corn": 3,
     "sugarcane": 3,
     "cassava": 1
    },
    "landuse_year": 2565
   },
   "Nong Khai": {
-   "count_7d": 9,
-   "last_date": "2026-12-10",
-   "frp_mw": 32.7,
+   "count_7d": 6,
+   "last_date": "2026-12-11",
+   "frp_mw": 29.4,
    "near_border_unassigned": 6,
    "crops": {
-    "rice": 3,
-    "other_crop": 4,
-    "forest": 2
+    "forest": 2,
+    "rice": 2,
+    "other_crop": 1,
+    "unmapped": 1
    },
    "landuse_year": 2566
   },
   "Sakon Nakhon": {
-   "count_7d": 5,
-   "last_date": "2026-12-10",
-   "frp_mw": 34.9,
+   "count_7d": 6,
+   "last_date": "2026-12-11",
+   "frp_mw": 38.2,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 5
+    "rice": 6
    },
    "landuse_year": 2565
   },
   "Udon Thani": {
-   "count_7d": 33,
-   "last_date": "2026-12-10",
-   "frp_mw": 162.0,
+   "count_7d": 31,
+   "last_date": "2026-12-11",
+   "frp_mw": 158.7,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 16,
     "other": 6,
+    "rice": 14,
     "forest": 1,
     "cassava": 2,
     "other_crop": 4,
@@ -816,13 +835,13 @@
   },
   "Nong Bua Lam Phu": {
    "count_7d": 10,
-   "last_date": "2026-12-10",
-   "frp_mw": 30.5,
+   "last_date": "2026-12-11",
+   "frp_mw": 30.1,
    "near_border_unassigned": 0,
    "crops": {
-    "rice": 6,
+    "rice": 5,
     "other_crop": 1,
-    "sugarcane": 2,
+    "sugarcane": 3,
     "corn": 1
    },
    "landuse_year": 2566
@@ -831,7 +850,7 @@
    "count_7d": 4,
    "last_date": "2026-12-10",
    "frp_mw": 18.7,
-   "near_border_unassigned": 4,
+   "near_border_unassigned": 5,
    "crops": {
     "forest": 2,
     "rice": 1,
@@ -840,12 +859,14 @@
    "landuse_year": 2565
   },
   "Mukdahan": {
-   "count_7d": 1,
-   "last_date": "2026-12-06",
-   "frp_mw": 3.0,
+   "count_7d": 3,
+   "last_date": "2026-12-11",
+   "frp_mw": 9.6,
    "near_border_unassigned": 0,
    "crops": {
-    "other_crop": 1
+    "other_crop": 1,
+    "sugarcane": 1,
+    "other": 1
    },
    "landuse_year": 2566
   },
@@ -862,13 +883,13 @@
    "near_border_unassigned": 0
   },
   "Bueng Kan": {
-   "count_7d": 8,
+   "count_7d": 7,
    "last_date": "2026-12-10",
-   "frp_mw": 35.8,
+   "frp_mw": 32.8,
    "near_border_unassigned": 11,
    "crops": {
-    "rice": 3,
     "other_crop": 4,
+    "rice": 2,
     "unmapped": 1
    },
    "landuse_year": 2566
