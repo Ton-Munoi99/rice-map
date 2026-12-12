@@ -5116,7 +5116,11 @@
         }
         if (S.layer === "riceEvi") {
           const meta = window.RICE_EVI_DATA?._meta;
-          const monthNum = meta?.month ? parseInt(meta.month.split("-")[1], 10) : new Date().getMonth() + 1;
+          // เดือนกลางช่วงภาพจริง — month ใน JSON คือเดือนต้นช่วง (30 ก.ย.–31 ต.ค. ได้ "2026-09")
+          const mid = meta?.period_start && meta?.period_end
+            ? new Date((Date.parse(meta.period_start) + Date.parse(meta.period_end)) / 2) : null;
+          const monthNum = mid && !isNaN(mid) ? mid.getMonth() + 1
+            : meta?.month ? parseInt(meta.month.split("-")[1], 10) : new Date().getMonth() + 1;
           const TIMELINE = [
             { m: [1, 2], th: "เก็บเกี่ยวนาปรัง / เตรียมดิน", en: "Off-season harvest / land prep", icon: "🌾" },
             { m: [3, 4], th: "นาปรังกำลังโต–เก็บเกี่ยว", en: "Off-season growing–harvest", icon: "🌾" },
@@ -5133,14 +5137,14 @@
             return `<tr><td style="${style}">${row.icon} ${t(row.th, row.en)}</td><td style="${style};text-align:right;padding-left:8px">${row.m.map((m) => ["", "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."][m]).join("–")}</td></tr>`;
           }).join("");
           refs.dataSourceNote.innerHTML = t(
-            `🌾 ดัชนีความเขียวชอุ่มของนาข้าว (EVI) · ${meta?.month || "—"} · ${covered} จังหวัด · อัปเดตทุกเดือน<br>
+            `🌾 ดัชนีความเขียวชอุ่มของนาข้าว (EVI) · ${eviPeriodLabel()} · ${covered} จังหวัด · อัปเดตทุกเดือน<br>
 <table style="width:100%;font-size:9px;margin-top:5px;border-collapse:collapse;line-height:1.7">${timelineRows}</table>
 <div style="margin-top:5px;padding:4px 6px;background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.25);border-radius:5px;font-size:9px;line-height:1.6">
   🌧️ <strong style="color:#ffd54f">ภาคใต้สวนทางภาคอื่น</strong><br>
   ช่วง พ.ค.–ส.ค. ที่ภาคอื่นนาว่าง ภาคใต้กลับ<strong>เขียวสุด</strong><br>
   เพราะรับมรสุมตะวันออกเฉียงเหนือ → ปลูก ก.ย.–พ.ย. เก็บเกี่ยว มี.ค.–พ.ค.
 </div>`,
-            `🌾 Rice Paddy Greenness Index (EVI) · ${meta?.month || "—"} · ${covered} provinces · monthly update<br>
+            `🌾 Rice Paddy Greenness Index (EVI) · ${eviPeriodLabel()} · ${covered} provinces · monthly update<br>
 <table style="width:100%;font-size:9px;margin-top:5px;border-collapse:collapse;line-height:1.7">${timelineRows}</table>
 <div style="margin-top:5px;padding:4px 6px;background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.25);border-radius:5px;font-size:9px;line-height:1.6">
   🌧️ <strong style="color:#ffd54f">South opposite to other regions</strong><br>

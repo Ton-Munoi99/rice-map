@@ -4,6 +4,10 @@ Last updated: 2026-10-22 by Claude Code
 
 ## Log
 
+- 2026-12-12 (Claude): The EVI data-source note showed `_meta.month` ("2026-09", the first month of a
+  30 Sep–31 Oct window). It now uses `eviPeriodLabel()` like the other EVI labels, and the highlighted
+  calendar row uses the window's middle month. Inline scripts parse; no browser check this session.
+
 - 2026-12-12 (Claude, follow-up): Same class as the miller case in 4 more places: files re-committed every run
   even when the source is frozen (TREA FOB via `usd_thb`, dam via `fetched_at`, ThaiWater water level and rain
   stations via fetch-time `updated_at`, SMAP soil moisture and MOD13Q1 EVI via `updated` = run day). The freshness
