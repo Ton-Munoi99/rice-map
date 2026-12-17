@@ -4,13 +4,13 @@
     "updated": "2026-12-17",
     "source": "ThaiWater (สสน./HII) — ระดับน้ำรายสถานี",
     "source_url": "https://www.thaiwater.net/",
-    "water_level_updated_at": "2026-12-16T23:55:42.849884+00:00",
+    "water_level_updated_at": "2026-12-17T05:36:36.082275+00:00",
     "news_source": "Google News RSS",
-    "news_count": 3,
+    "news_count": 2,
     "news_error": null,
-    "provinces_flooded": 1,
-    "provinces_flagged": 10,
-    "stations_total": 817,
+    "provinces_flooded": 2,
+    "provinces_flagged": 11,
+    "stations_total": 818,
     "thresholds": {
       "flood": "มีสถานีระดับ 5 (ล้นตลิ่ง) ≥1 จุด",
       "near": "สถานีระดับ 4 (น้ำมาก) ≥3 จุด และ ≥30% ของสถานีในจังหวัด",
@@ -19,14 +19,76 @@
       "surge_needs_history": "กฎน้ำขึ้นเร็วทั้งสองข้อใช้ได้เมื่อสถานีนั้นมีประวัติครบ 8 ค่าแล้ว (สถานีใหม่จึงยังไม่ถูกตัดสิน)",
       "surge_msl": "หรือสถานีที่ไม่มีค่าอ้างอิงตลิ่ง มีระดับน้ำสูงกว่ายอดเดิมของตัวเองใน ~40 ชม. ≥1.0 ม."
     },
-    "provinces_surge": 1,
-    "provinces_brim": 1,
+    "provinces_surge": 2,
+    "provinces_brim": 2,
     "provinces_surge_msl": 0,
-    "stations_rated": 750,
+    "stations_rated": 751,
     "note_th": "**สีมาจากสถานีวัดระดับน้ำจริงของ สสน. เท่านั้น ข่าวเป็นบทสรุปประกอบ ไม่มีผลกับสี** (พาดหัวข่าวหลอกได้ เช่นข่าวเรื่องแล้งที่มีคำว่าน้ำท่วมอยู่ในเนื้อหา) · จังหวัดที่ไม่ขึ้นสี = ไม่มีสถานีเข้าเกณฑ์ **ไม่ใช่ยืนยันว่าไม่ท่วม** — น้ำท่วมขังนอกลำน้ำหรือพื้นที่ที่ไม่มีสถานีวัด ระบบนี้มองไม่เห็น",
     "note_en": "Colour comes only from measured ThaiWater river-gauge levels; news is context and never drives the colour. Unflagged provinces mean no gauge met the threshold — not a confirmation that nowhere is flooded."
   },
   "provinces": {
+    "Samut Prakan": {
+      "province_th": "สมุทรปราการ",
+      "severity": 2,
+      "severity_th": "ท่วม",
+      "severity_en": "Flooding",
+      "reason_th": "มีสถานีล้นตลิ่ง 2 จุด",
+      "stations_overbank": 2,
+      "stations_high": 3,
+      "stations_total": 5,
+      "stations": [
+        {
+          "name": "ปตร.วัดบางกระเจ้านอก",
+          "amphoe": "พระประแดง",
+          "river": "คลองบางกะเจ้า",
+          "level": 5,
+          "pct": 112.73,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "ปตร. คลองลัดบางยอ 1",
+          "amphoe": "พระประแดง",
+          "river": "แม่น้ำเจ้าพระยา",
+          "level": 5,
+          "pct": 101.12,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "ปตร. คลองลัดบางยอ 2",
+          "amphoe": "พระประแดง",
+          "river": "แม่น้ำเจ้าพระยา",
+          "level": 4,
+          "pct": 82.45,
+          "dt": "2026-12-16 23:00"
+        },
+        {
+          "name": "ป้อมพระจุลจอมเกล้า",
+          "amphoe": "พระสมุทรเจดีย์",
+          "river": "คลองสรรพสามิต",
+          "level": 4,
+          "pct": 80.2,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "คลองจระเข้ใหญ่ บางเสาธง (วัดศรีวารีน้อย)",
+          "amphoe": "บางเสาธง",
+          "river": "คลองหัวตะเข้",
+          "level": 4,
+          "pct": 77.8,
+          "dt": "2026-12-17 12:20"
+        }
+      ],
+      "surge": {
+        "name": "ปตร.วัดบางกระเจ้านอก",
+        "amphoe": "พระประแดง",
+        "kind": "brim",
+        "was": 22.5,
+        "now": 112.73,
+        "rise": 90.2,
+        "dt": "2026-12-17 12:20"
+      },
+      "news": []
+    },
     "Nakhon Pathom": {
       "province_th": "นครปฐม",
       "severity": 2,
@@ -42,119 +104,106 @@
           "amphoe": "บางเลน",
           "river": "แม่น้ำท่าจีน",
           "level": 5,
-          "pct": 100.93,
-          "dt": "2026-12-17 06:00"
-        },
-        {
-          "name": "ที่ว่าการอ.นครชัยศรี",
-          "amphoe": "นครชัยศรี",
-          "river": "แม่น้ำท่าจีน",
-          "level": 4,
-          "pct": 95.19,
-          "dt": "2026-12-17 06:00"
-        },
-        {
-          "name": "บางเลน",
-          "amphoe": "บางเลน",
-          "river": "แม่น้ำท่าจีน",
-          "level": 4,
-          "pct": 89.86,
-          "dt": "2026-12-17 06:40"
+          "pct": 100.13,
+          "dt": "2026-12-17 11:00"
         },
         {
           "name": "ร.ร.บ้านสามพราน",
           "amphoe": "สามพราน",
           "river": "แม่น้ำท่าจีน",
           "level": 4,
-          "pct": 88.69,
-          "dt": "2026-12-17 06:00"
+          "pct": 97.47,
+          "dt": "2026-12-17 11:00"
+        },
+        {
+          "name": "ที่ว่าการอ.นครชัยศรี",
+          "amphoe": "นครชัยศรี",
+          "river": "แม่น้ำท่าจีน",
+          "level": 4,
+          "pct": 96.79,
+          "dt": "2026-12-17 11:00"
         },
         {
           "name": "สะพานนครชัยศรี",
           "amphoe": "นครชัยศรี",
           "river": "แม่น้ำท่าจีน",
           "level": 4,
-          "pct": 88.09,
-          "dt": "2026-12-17 06:40"
+          "pct": 92.9,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "บางเลน",
+          "amphoe": "บางเลน",
+          "river": "แม่น้ำท่าจีน",
+          "level": 4,
+          "pct": 89.23,
+          "dt": "2026-12-17 12:20"
+        }
+      ],
+      "surge": {
+        "name": "ร.ร.บ้านสามพราน",
+        "amphoe": "สามพราน",
+        "kind": "brim",
+        "was": 88.7,
+        "now": 97.47,
+        "rise": 8.8,
+        "dt": "2026-12-17 11:00"
+      },
+      "news": []
+    },
+    "Bangkok Metropolis": {
+      "province_th": "กรุงเทพมหานคร",
+      "severity": 1,
+      "severity_th": "ใกล้ล้นตลิ่ง",
+      "severity_en": "Near Overbank",
+      "reason_th": "สถานีน้ำมาก 5 จุด จาก 9 สถานี (56%)",
+      "stations_overbank": 0,
+      "stations_high": 5,
+      "stations_total": 9,
+      "stations": [
+        {
+          "name": "สะพานกรุงเทพ",
+          "amphoe": "ธนบุรี",
+          "river": "แม่น้ำเจ้าพระยา",
+          "level": 4,
+          "pct": 94.45,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "กรมชลประทานสามเสน",
+          "amphoe": "ดุสิต",
+          "river": "แม่น้ำเจ้าพระยา",
+          "level": 4,
+          "pct": 93.62,
+          "dt": "2026-12-17 11:00"
+        },
+        {
+          "name": "คลองมหาสวัสดิ บางกรวย-สวนผัก",
+          "amphoe": "ตลิ่งชัน",
+          "river": "คลองมหาสวัสดิ์",
+          "level": 4,
+          "pct": 90.66,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "คลองลำปลาทิว ลาดกระบัง",
+          "amphoe": "ลาดกระบัง",
+          "river": "คลองลำปลาทิว",
+          "level": 4,
+          "pct": 76.2,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "อุทยานเฉลิมพระเกียรติพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร",
+          "amphoe": "ดุสิต",
+          "river": "",
+          "level": 4,
+          "pct": 74.57,
+          "dt": "2026-12-17 12:20"
         }
       ],
       "surge": null,
       "news": []
-    },
-    "Songkhla": {
-      "province_th": "สงขลา",
-      "severity": 1,
-      "severity_th": "ใกล้ล้นตลิ่ง",
-      "severity_en": "Near Overbank",
-      "reason_th": "น้ำเกือบถึงตลิ่งที่ สะพานข้ามคลองอู่ตะเภา — 95% ของตลิ่ง และยังขึ้นต่อ (+3.2 จุดใน ~40 ชม.)",
-      "stations_overbank": 0,
-      "stations_high": 5,
-      "stations_total": 29,
-      "stations": [
-        {
-          "name": "ปากรอ",
-          "amphoe": "สิงหนคร",
-          "river": "คลองปากรอ",
-          "level": 4,
-          "pct": 97.34,
-          "dt": "2026-12-17 06:40"
-        },
-        {
-          "name": "สะพานข้ามคลองอู่ตะเภา",
-          "amphoe": "หาดใหญ่",
-          "river": "คลองอู่ตะเภา",
-          "level": 4,
-          "pct": 95.22,
-          "dt": "2026-12-17 06:40"
-        },
-        {
-          "name": "สะพานข้ามคลองระโนด",
-          "amphoe": "ระโนด",
-          "river": "คลองระโนด",
-          "level": 4,
-          "pct": 82.92,
-          "dt": "2026-12-17 06:40"
-        },
-        {
-          "name": "สะพานสวนเฉลิมพระเกียรติ 72 พรรษามหาราชินี",
-          "amphoe": "สิงหนคร",
-          "river": "ทะเลสาบสงขลา",
-          "level": 4,
-          "pct": 73.51,
-          "dt": "2026-12-17 06:30"
-        },
-        {
-          "name": "สะพานเทพาสันติสุข",
-          "amphoe": "เทพา",
-          "river": "คลองเทพา",
-          "level": 4,
-          "pct": 70.02,
-          "dt": "2026-12-17 06:40"
-        }
-      ],
-      "surge": {
-        "name": "สะพานข้ามคลองอู่ตะเภา",
-        "amphoe": "หาดใหญ่",
-        "kind": "brim",
-        "was": 92.0,
-        "now": 95.22,
-        "rise": 3.2,
-        "dt": "2026-12-17 06:40"
-      },
-      "news": [
-        {
-          "title": "ครม.เห็นชอบขอทบทวนมติคณะรัฐมนตรี เรื่อง ความช่วยเหลือแบบให้เปล่าสำหรับการบรรเทาผลกระทบจากสถานการณ์อุทกภัยในพื้นที่จังหวัดสงขลา จากธนาคารพัฒนาเอเชีย",
-          "source": "Thaigov",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9nVDFYVkphQXBNQVdLTXZ5VHU5d2ZRQkZ0UmRSUjJ3UEd2UEUycjNldE5kUTdCM0xCSlZKczhQQ21KM29sRHYwSURpZVdNVGNQZXc?oc=5",
-          "date": "Mon, 14 Dec 2026"
-        },
-        {
-          "title": "‘ครม.’ ทบทวนมติ ‘เงินให้เปล่า’ เอดีบี 2 ล้านดอลลาร์ ลุยปรับงบช่วยน้ำท่วมสงขลา",
-          "source": "เดลินิวส์",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1WNDZQWElyRV8wVUxfeWxTMERtajJLOFZSbnZOUXhSSzh2a1hCSmRaSF9JcVlxbk5KSlQtemdGeVNYV2duMk9maUV3ZzQzWVRJZGo4?oc=5",
-          "date": "Tue, 15 Dec 2026"
-        }
-      ]
     },
     "Narathiwat": {
       "province_th": "นราธิวาส",
@@ -171,98 +220,105 @@
           "amphoe": "สุคิริน",
           "river": "คลองอัยดาลอ",
           "level": 4,
-          "pct": 91.5,
-          "dt": "2026-12-16 18:00"
+          "pct": 90.86,
+          "dt": "2026-12-17 12:00"
         },
         {
           "name": "สะพานกะลูบี บ้านสายปารี",
           "amphoe": "สุคิริน",
           "river": "แม่น้ำสายบุรี",
           "level": 4,
-          "pct": 89.13,
-          "dt": "2026-12-17 06:40"
+          "pct": 88.84,
+          "dt": "2026-12-17 12:20"
         },
         {
           "name": "สะพานไอร์ปาโจ",
           "amphoe": "สุคิริน",
           "river": "คลองไอร์ปาโจ",
           "level": 4,
-          "pct": 83.94,
-          "dt": "2026-12-17 06:40"
+          "pct": 83.87,
+          "dt": "2026-12-17 12:20"
         },
         {
           "name": "บ้านบูเก๊ะตา",
           "amphoe": "แว้ง",
           "river": "แม่น้ำโก-ลก",
           "level": 4,
-          "pct": 81.7,
-          "dt": "2026-12-17 06:00"
+          "pct": 81.66,
+          "dt": "2026-12-17 11:00"
         },
         {
           "name": "บริเวณสะพานลันตู",
           "amphoe": "สุไหงโก-ลก",
           "river": "แม่น้ำโก-ลก",
           "level": 4,
-          "pct": 75.38,
-          "dt": "2026-12-17 06:00"
+          "pct": 74.52,
+          "dt": "2026-12-17 11:00"
         }
       ],
       "surge": null,
       "news": []
     },
-    "Nakhon Phanom": {
-      "province_th": "นครพนม",
+    "Surat Thani": {
+      "province_th": "สุราษฎร์ธานี",
       "severity": 1,
       "severity_th": "ใกล้ล้นตลิ่ง",
       "severity_en": "Near Overbank",
-      "reason_th": "สถานีน้ำมาก 5 จุด จาก 14 สถานี (36%)",
+      "reason_th": "น้ำเกือบถึงตลิ่งที่ วัดโชติการาม อ.เมืองสุราษฎร์ธานี — 95% ของตลิ่ง และยังขึ้นต่อ (+12.0 จุดใน ~40 ชม.)",
       "stations_overbank": 0,
-      "stations_high": 5,
-      "stations_total": 14,
+      "stations_high": 4,
+      "stations_total": 35,
       "stations": [
         {
-          "name": "สะพานบ้านแก่งโพธิ์",
-          "amphoe": "ธาตุพนม",
-          "river": "ลำน้ำกำ",
+          "name": "วัดโชติการาม อ.เมืองสุราษฎร์ธานี",
+          "amphoe": "เมืองสุราษฎร์ธานี",
+          "river": "",
           "level": 4,
-          "pct": 90.67,
-          "dt": "2026-12-17 06:40"
+          "pct": 95.46,
+          "dt": "2026-12-17 12:00"
         },
         {
-          "name": "ปตร.ธรณิศนฤมิต-เหนือน้ำ",
-          "amphoe": "ธาตุพนม",
-          "river": "ลำน้ำกำ",
+          "name": "สะพานบ้างอ้อ อ.พุนพิน",
+          "amphoe": "พุนพิน",
+          "river": "",
           "level": 4,
-          "pct": 83.26,
-          "dt": "2026-12-17 06:40"
+          "pct": 91.67,
+          "dt": "2026-12-17 12:00"
         },
         {
-          "name": "ปตร.บ้านนาคู่-เหนือน้ำ",
-          "amphoe": "นาแก",
-          "river": "ลำน้ำกำ",
+          "name": "ชุมชนลีเล็ด",
+          "amphoe": "พุนพิน",
+          "river": "คลองลีเล็ด",
           "level": 4,
-          "pct": 80.53,
-          "dt": "2026-12-17 06:40"
+          "pct": 78.1,
+          "dt": "2026-12-17 12:20"
         },
         {
-          "name": "ปตร. ห้วยแคน-เหนือน้ำ",
-          "amphoe": "ธาตุพนม",
-          "river": "ห้วยแคน",
+          "name": "พุนพิน 3",
+          "amphoe": "พุนพิน",
+          "river": "แม่น้ำตาปี",
           "level": 4,
-          "pct": 70.61,
-          "dt": "2026-12-17 06:40"
-        },
-        {
-          "name": "ปตร.บ้านนาบัว-เหนือน้ำ",
-          "amphoe": "เรณูนคร",
-          "river": "ลำน้ำกำ",
-          "level": 4,
-          "pct": 70.3,
-          "dt": "2026-12-17 06:40"
+          "pct": 74.96,
+          "dt": "2026-12-17 12:20"
         }
       ],
-      "surge": null,
-      "news": []
+      "surge": {
+        "name": "วัดโชติการาม อ.เมืองสุราษฎร์ธานี",
+        "amphoe": "เมืองสุราษฎร์ธานี",
+        "kind": "brim",
+        "was": 83.5,
+        "now": 95.46,
+        "rise": 12.0,
+        "dt": "2026-12-17 12:00"
+      },
+      "news": [
+        {
+          "title": "**เวียงสระเดือด! อ.พงศาซัดรัฐบาล “ชาญวิธีโกง” ตั้งแต่แผงโซลาร์ น้ำมัน ขยะ น้ำท่วม ยันการเลือกตั้ง!**\n\nเมื่อวันที่ 14 ธันวาคม 2569 อ.พงศา ชูแนม ขึ้นเวทีภาคประชาชนที่อำเภอเวียงสระ จังหวัดสุราษฎร์ธานี พร้อมวิพากษ์วิจารณ์รัฐบาลอย่างเผ็ดร้อน โดยกล่าวถึงปัญหาการทุจริตที่มองว่าฝังรากลึกอยู่ในแทบทุกมิติของการบริหารประเทศ จนกลายเป็นสาเหตุที่ทำให้ประชาชนเกิดความอึดอัดคับแค้นและออกมาเคลื่อนไหวเรียกร้องการเปลี่ยนแปลง\n\nอ.พงศา เปิดประเด็นด้วยคำถามที่หลายคนอยากรู้เกี่ยวกับการเคลื่อนไหวของม็อบกำนันมะโน ทั้ง “ชนะไหม” “ชนะอย่างไร” และ “ชนะเมื่อไหร่” พร้อมยก “พร้าเฉียงหนุน” ขึ้นมาเป็นสัญลักษณ์สะท้อนความอัดอั้นของประชาชนที่รู้สึกว่าถูกปรามาสและเหยียดหยาม\n\nจากนั้นได้วิพากษ์วิจารณ์รัฐบาลด้วยถ้อยคำเสียดสีว่า เป็นรัฐบาล “ชาญวิธีโกง” พร้อมไล่เรียงประเด็นที่มองว่ามีปัญหาการทุจริต ตั้งแต่ตื่นเช้าพระอาทิตย์ขึ้นก็มีเรื่องแผงโซลาร์เซลล์ ออกเดินทางก็มีเรื่องน้ำมัน ทิ้งขยะก็มีเรื่องขยะ น้ำท่วมก็มีเรื่องน้ำท่วม แม้กระทั่งการสอบเข้ารับราชการและการเลือกตั้ง\n\n“พอดวงอาทิตย์ขึ้นมันโกงทันที ด้วยแผงโซล่า เดินทางก็โกงน้ำมัน ท",
+          "source": "Facebook",
+          "url": "https://news.google.com/rss/articles/CBMi3wdBVV95cUxOcU1oZVhGcHVFY1ZrTkxRSklUNTFpcXhyXzNGSWJZUkFMOGpIMmtRNjEzRzh2MkhCbmdhb0Rra3pBMUxFXzNEMmx4VF84RHM4MWJxbFI1VUg0elVBRjNnQjJPT0hHdGNEWDM1VXlualVPcDM2Rlp2Zkl4Q0dzY2VYVmROckZ0ZW1BX1dZcWZGRkNaOThxdDlyalZ0YXBLdjBPMDZXcHBvbjBiWWxmNWpJREtLczV5R3NodnFGNDVpM0hVZTQyRmluRTZ1MElzWC1SYjEyWUo1eWgyQlV2clZlRnU2YkhGSWVIUWF4WXZwenlzMk1mOXZER3FVR3dERDJJeDIxdzI1aVlPQ3o4VDdZOUtYNFlWSElVdGdqRUM3RlZzd05zcUhTT042MFdqQk82OUl4UkxrQWNKc3poNHJUYlY4RzBncjVCdmdNS1NJU3ZJYmgzM09vZFRLeGE4S01KZXlqaWt0OEtQdkpxTzFlWmRlMnd6c2JWZlZGNkVaOFF5Vlh6MXI0Yi1VZVJqdFVvbTB3dHkyZGdacGNQNTJZenhIRmlsM1l0RGJRSTNTQUdSOHZ1dmFZZW1XYmF2OEhPNkk2RjZ6cXN4djFvTmNRSzQzTnZfN29QbUozVmxXMXZzTlBlRkh6a3ZjMjN4cFloYW1IczVmZHlrUnFiSmFybVpNb1RET1IzTU5iYTU2dkJYd2JSZENqQzB2QXZPa0FsUVdNZkx5a3JObUlYOEZDOWpEakRCenBIREhBTGZDc29uUHdKeUNWS2NPS29oSjBWLVdfM05hUllOZVJMU2RtNEI1TmNjTW90UFNNcW5fMTZualM0MTBfUXZDR18wWTlxTEhnMV9VMENua1ZNR3NlNVZVZmNFRFNYa1FMbTZrbVpvNFpaZlhUQ0daWm5DbElRVUhxaFdyQUxINU9HVEV0NmVaV2lZLU9STl9IclprODM1VGU4TmUyS25oclBJWFJrOGIxM1dldnpwMkZJSmQtZGN2Ti1PSldtN2ZGYmF1YkVwa01QX3dhVUgyMkQzUHJzdEtRd2ljTEt0cmpwcWF4QlhWR09MbGhtUXdYV1VHNkNUTkFkc3I2OGw3M0Rudks3cFFzQzltdTJJbGdQYUdZZzdBamZlWXZWZEduTFN4dFNUNFNMSl95WmZDR0VieUZZRkl4cVNkWFh0dUZvZVNXNUR6U25kMWNnME0yd0dCRFFsS0pycHIxVHJNV0Y2akNaRTBpN21OU0puQTdSR2lDMGxXR2pOTGkxendZRnNTMGNyUlB0RTR5eUpfa2VudDFWNlM4ZUUwcTFpOVRzYkQ0?oc=5",
+          "date": "Tue, 15 Dec 2026"
+        }
+      ]
     },
     "Phatthalung": {
       "province_th": "พัทลุง",
@@ -279,24 +335,24 @@
           "amphoe": "กงหรา",
           "river": "",
           "level": 4,
-          "pct": 93.25,
-          "dt": "2026-12-17 06:40"
+          "pct": 93.0,
+          "dt": "2026-12-17 12:20"
         },
         {
           "name": "สะพานท่าสำเภา",
           "amphoe": "เมืองพัทลุง",
           "river": "คลองปากประ",
           "level": 4,
-          "pct": 89.34,
-          "dt": "2026-12-17 06:40"
+          "pct": 89.18,
+          "dt": "2026-12-17 12:20"
         },
         {
           "name": "สะพานข้ามคลองบางม่วง",
           "amphoe": "ปากพะยูน",
           "river": "ทะเลหลวง",
           "level": 4,
-          "pct": 88.87,
-          "dt": "2026-12-17 06:40"
+          "pct": 88.39,
+          "dt": "2026-12-17 12:20"
         },
         {
           "name": "สะพานข้ามคลองลำปำ",
@@ -304,7 +360,7 @@
           "river": "คลองลำปำ",
           "level": 4,
           "pct": 82.01,
-          "dt": "2026-12-17 06:40"
+          "dt": "2026-12-17 12:20"
         }
       ],
       "surge": null,
@@ -325,16 +381,16 @@
           "amphoe": "เมืองตราด",
           "river": "แม่น้ำเขาสมิง",
           "level": 4,
-          "pct": 89.78,
-          "dt": "2026-12-17 06:40"
+          "pct": 90.72,
+          "dt": "2026-12-17 12:20"
         },
         {
           "name": "วังกระแจะ",
           "amphoe": "เมืองตราด",
           "river": "แม่น้ำตราด",
           "level": 4,
-          "pct": 87.98,
-          "dt": "2026-12-17 06:40"
+          "pct": 88.72,
+          "dt": "2026-12-17 12:20"
         },
         {
           "name": "บ้านเขาสมิง",
@@ -342,61 +398,99 @@
           "river": "แม่น้ำเขาสมิง",
           "level": 4,
           "pct": 79.87,
-          "dt": "2026-12-17 06:00"
+          "dt": "2026-12-17 10:00"
         },
         {
           "name": "คลองประณีต บ.ตลุง",
           "amphoe": "เขาสมิง",
           "river": "คลองประณีต",
           "level": 4,
-          "pct": 77.42,
-          "dt": "2026-12-17 06:40"
+          "pct": 76.95,
+          "dt": "2026-12-17 12:20"
         }
       ],
       "surge": null,
       "news": []
     },
-    "Bangkok Metropolis": {
-      "province_th": "กรุงเทพมหานคร",
+    "Nakhon Si Thammarat": {
+      "province_th": "นครศรีธรรมราช",
       "severity": 1,
       "severity_th": "ใกล้ล้นตลิ่ง",
       "severity_en": "Near Overbank",
-      "reason_th": "สถานีน้ำมาก 4 จุด จาก 9 สถานี (44%)",
+      "reason_th": "น้ำเกือบถึงตลิ่งที่ สะพานนางพระยา-บางหลวง ชุมชนปากนคร — 97% ของตลิ่ง และยังขึ้นต่อ (+9.4 จุดใน ~40 ชม.)",
       "stations_overbank": 0,
-      "stations_high": 4,
-      "stations_total": 9,
+      "stations_high": 3,
+      "stations_total": 22,
       "stations": [
         {
-          "name": "สะพานกรุงเทพ",
-          "amphoe": "ธนบุรี",
-          "river": "แม่น้ำเจ้าพระยา",
-          "level": 4,
-          "pct": 87.9,
-          "dt": "2026-12-17 06:40"
-        },
-        {
-          "name": "กรมชลประทานสามเสน",
-          "amphoe": "ดุสิต",
-          "river": "แม่น้ำเจ้าพระยา",
-          "level": 4,
-          "pct": 86.59,
-          "dt": "2026-12-17 06:00"
-        },
-        {
-          "name": "คลองลำปลาทิว ลาดกระบัง",
-          "amphoe": "ลาดกระบัง",
-          "river": "คลองลำปลาทิว",
-          "level": 4,
-          "pct": 76.65,
-          "dt": "2026-12-17 06:40"
-        },
-        {
-          "name": "อุทยานเฉลิมพระเกียรติพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร",
-          "amphoe": "ดุสิต",
+          "name": "สะพานนางพระยา-บางหลวง ชุมชนปากนคร",
+          "amphoe": "เมืองนครศรีธรรมราช",
           "river": "",
           "level": 4,
-          "pct": 75.13,
-          "dt": "2026-12-17 06:40"
+          "pct": 96.74,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "เชียรใหญ่",
+          "amphoe": "เชียรใหญ่",
+          "river": "คลองชะอวด",
+          "level": 4,
+          "pct": 78.28,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "ฝายคลองท่าเลา",
+          "amphoe": "ทุ่งสง",
+          "river": "คลองท่าเลา",
+          "level": 4,
+          "pct": 70.72,
+          "dt": "2026-12-17 12:00"
+        }
+      ],
+      "surge": {
+        "name": "สะพานนางพระยา-บางหลวง ชุมชนปากนคร",
+        "amphoe": "เมืองนครศรีธรรมราช",
+        "kind": "brim",
+        "was": 87.3,
+        "now": 96.74,
+        "rise": 9.4,
+        "dt": "2026-12-17 12:20"
+      },
+      "news": []
+    },
+    "Samut Sakhon": {
+      "province_th": "สมุทรสาคร",
+      "severity": 1,
+      "severity_th": "ใกล้ล้นตลิ่ง",
+      "severity_en": "Near Overbank",
+      "reason_th": "สถานีน้ำมาก 3 จุด จาก 4 สถานี (75%)",
+      "stations_overbank": 0,
+      "stations_high": 3,
+      "stations_total": 4,
+      "stations": [
+        {
+          "name": "เมืองสมุทรสาคร",
+          "amphoe": "เมืองสมุทรสาคร",
+          "river": "แม่น้ำท่าจีน",
+          "level": 4,
+          "pct": 91.09,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "คลองมหาชัย วัดพันท้ายนรสิงห์",
+          "amphoe": "เมืองสมุทรสาคร",
+          "river": "คลองสนามชัย",
+          "level": 4,
+          "pct": 87.67,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "บ้านแพ้ว",
+          "amphoe": "บ้านแพ้ว",
+          "river": "คลองดำเนินสะดวก",
+          "level": 4,
+          "pct": 78.89,
+          "dt": "2026-12-17 12:20"
         }
       ],
       "surge": null,
@@ -417,24 +511,24 @@
           "amphoe": "สองพี่น้อง",
           "river": "แม่น้ำท่าจีน",
           "level": 4,
-          "pct": 89.82,
-          "dt": "2026-12-17 06:00"
-        },
-        {
-          "name": "วัดท่าเจดีย์ (TTC06)",
-          "amphoe": "สองพี่น้อง",
-          "river": "แม่น้ำท่าจีน",
-          "level": 4,
-          "pct": 85.2,
-          "dt": "2026-12-17 06:40"
+          "pct": 88.83,
+          "dt": "2026-12-17 11:00"
         },
         {
           "name": "สองพี่น้อง",
           "amphoe": "สองพี่น้อง",
           "river": "คลองสองพี่น้อง",
           "level": 4,
-          "pct": 84.61,
-          "dt": "2026-12-17 06:40"
+          "pct": 84.23,
+          "dt": "2026-12-17 12:20"
+        },
+        {
+          "name": "วัดท่าเจดีย์ (TTC06)",
+          "amphoe": "สองพี่น้อง",
+          "river": "แม่น้ำท่าจีน",
+          "level": 4,
+          "pct": 83.54,
+          "dt": "2026-12-17 12:20"
         }
       ],
       "surge": null,
@@ -446,44 +540,6 @@
           "date": "Wed, 16 Dec 2026"
         }
       ]
-    },
-    "Samut Prakan": {
-      "province_th": "สมุทรปราการ",
-      "severity": 1,
-      "severity_th": "ใกล้ล้นตลิ่ง",
-      "severity_en": "Near Overbank",
-      "reason_th": "สถานีน้ำมาก 3 จุด จาก 5 สถานี (60%)",
-      "stations_overbank": 0,
-      "stations_high": 3,
-      "stations_total": 5,
-      "stations": [
-        {
-          "name": "ปตร. คลองลัดบางยอ 2",
-          "amphoe": "พระประแดง",
-          "river": "แม่น้ำเจ้าพระยา",
-          "level": 4,
-          "pct": 82.45,
-          "dt": "2026-12-16 23:00"
-        },
-        {
-          "name": "คลองจระเข้ใหญ่ บางเสาธง (วัดศรีวารีน้อย)",
-          "amphoe": "บางเสาธง",
-          "river": "คลองหัวตะเข้",
-          "level": 4,
-          "pct": 78.34,
-          "dt": "2026-12-17 06:40"
-        },
-        {
-          "name": "ปตร.วัดบางกระเจ้านอก",
-          "amphoe": "พระประแดง",
-          "river": "คลองบางกะเจ้า",
-          "level": 4,
-          "pct": 70.41,
-          "dt": "2026-12-17 06:40"
-        }
-      ],
-      "surge": null,
-      "news": []
     },
     "Lop Buri": {
       "province_th": "ลพบุรี",
@@ -500,24 +556,24 @@
           "amphoe": "บ้านหมี่",
           "river": "คลองท่าตะโก",
           "level": 4,
-          "pct": 79.27,
-          "dt": "2026-12-17 06:40"
+          "pct": 79.15,
+          "dt": "2026-12-17 12:20"
         },
         {
           "name": "สถานีสูบน้ำปากคลองสระตาแวว (ทุ่งซ้ายคลองชัยนาท)",
           "amphoe": "บ้านหมี่",
           "river": "คลองโพนทอง",
           "level": 4,
-          "pct": 75.16,
-          "dt": "2026-12-17 06:40"
+          "pct": 74.57,
+          "dt": "2026-12-17 12:20"
         },
         {
           "name": "ทรบ. ปากคลองห้าวา (ทุ่งท่าวุ้ง)",
           "amphoe": "เมืองลพบุรี",
           "river": "คลองบางคะลาย",
           "level": 4,
-          "pct": 70.75,
-          "dt": "2026-12-17 06:40"
+          "pct": 70.38,
+          "dt": "2026-12-17 12:20"
         }
       ],
       "surge": null,
