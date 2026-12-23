@@ -115,9 +115,10 @@ LIVE_SOURCES = [
 
 
 def firecrawl_markdown(url):
-    body = json.dumps({"url": url, "formats": ["markdown"], "onlyMainContent": True}).encode()
+    # maxAge 0 = ดึงสดเสมอ (v2 คืนหน้าที่ cache ไว้ได้ถึง 2 วันเป็นค่าเริ่มต้น)
+    body = json.dumps({"url": url, "formats": ["markdown"], "onlyMainContent": True, "maxAge": 0}).encode()
     req = urllib.request.Request(
-        "https://api.firecrawl.dev/v1/scrape", data=body,
+        "https://api.firecrawl.dev/v2/scrape", data=body,
         headers={"Authorization": f"Bearer {FIRECRAWL_KEY}", "Content-Type": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:

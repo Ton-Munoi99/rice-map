@@ -4,6 +4,12 @@ Last updated: 2026-10-22 by Claude Code
 
 ## Log
 
+- 2026-12-23 (Claude): Fertilizer prices had been frozen since 8 Dec because Firecrawl shut down its v1 API
+  (HTTP 410). `fetch_fertilizer_prices.py` now calls `/v2/scrape` with `maxAge: 0` (v2 otherwise serves pages
+  cached up to 2 days). Both parsers were checked against the live source pages with a mocked Firecrawl response;
+  v2 with the real key is untested until the workflow runs. Not fixed: `parse_date()` hardcodes the year
+  2569/2026, so co-op dates will be wrong from 1 Jan 2027.
+
 - 2026-12-12 (Claude): The EVI data-source note showed `_meta.month` ("2026-09", the first month of a
   30 Sep–31 Oct window). It now uses `eviPeriodLabel()` like the other EVI labels, and the highlighted
   calendar row uses the window's middle month. Inline scripts parse; no browser check this session.
